@@ -1,40 +1,53 @@
-import { PRODUCTS } from './data/products';
-import { formatINR } from './utils/format';
+import { StoreProvider, useStore } from './context/StoreContext';
+import { Navbar } from './components/Navbar';
+import { Catalog } from './components/Catalog';
+import { Toast } from './components/Toast';
+
+function AppShell() {
+  const { activeTab, setActiveTab } = useStore();
+
+  return (
+    <div className="flex min-h-screen flex-col bg-white text-[#282C3F]">
+      <Navbar />
+
+      <main className="flex-1">
+        {activeTab === 'catalog' ? (
+          <Catalog />
+        ) : (
+          <div className="mx-auto max-w-4xl px-4 py-16 text-center">
+            <h2 className="text-2xl font-extrabold text-[#282C3F] capitalize">
+              {activeTab.replace('-', ' ')} Module
+            </h2>
+            <p className="mt-2 text-sm text-[#535766]">
+              Coming up in the next milestone commit.
+            </p>
+            <button
+              type="button"
+              onClick={() => setActiveTab('catalog')}
+              className="mt-4 rounded-full bg-[#FF3F6C] px-5 py-2 text-sm font-bold text-white"
+            >
+              Back to Catalog
+            </button>
+          </div>
+        )}
+      </main>
+
+      <footer className="border-t border-[#EAEAEC] bg-[#F5F5F6]/70 py-6 text-center text-xs text-[#7E818C]">
+        <p className="font-semibold text-[#535766]">
+          StyleMatch AI — Myntra Smart Outfit Builder &amp; Size-Confidence Storefront
+        </p>
+        <p className="mt-1">Built for Myntra Campus Hackathon 2026 · Zero-backend Demo</p>
+      </footer>
+
+      <Toast />
+    </div>
+  );
+}
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-white text-[#282C3F]">
-      <header className="sticky top-0 z-40 border-b border-[#EAEAEC] bg-white/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF3F6C] text-lg font-extrabold text-white shadow-sm">
-              M
-            </div>
-            <div>
-              <p className="text-base font-extrabold leading-none tracking-tight text-[#282C3F]">
-                StyleMatch <span className="text-[#FF3F6C]">AI</span>
-              </p>
-              <p className="text-[11px] font-medium text-[#7E818C]">
-                Myntra Smart Outfit Builder
-              </p>
-            </div>
-          </div>
-          <span className="rounded-full bg-[#FF3F6C]/10 px-3 py-1 text-xs font-semibold text-[#FF3F6C]">
-            {PRODUCTS.length} Curated Items Ready
-          </span>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <h1 className="text-3xl font-extrabold tracking-tight text-[#282C3F]">
-          StyleMatch AI Storefront Initialized
-        </h1>
-        <p className="mt-2 max-w-2xl text-sm text-[#535766]">
-          Catalog loaded with {PRODUCTS.length} products ranging from{' '}
-          {formatINR(Math.min(...PRODUCTS.map((p) => p.price)))} to{' '}
-          {formatINR(Math.max(...PRODUCTS.map((p) => p.price)))}.
-        </p>
-      </main>
-    </div>
+    <StoreProvider>
+      <AppShell />
+    </StoreProvider>
   );
 }
