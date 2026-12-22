@@ -32,9 +32,13 @@ export function Navbar() {
 
   return (
     <div className="sticky top-0 z-40">
-      {/* Announcement Strip */}
-      <div className="bg-[#FF3F6C] px-4 py-1.5 text-center text-[11px] font-bold uppercase tracking-[0.12em] text-white">
-        10% Off Complete Outfit Bundles &nbsp;&bull;&nbsp; Complimentary Express Shipping
+      {/* Announcement Strip with Team Branding */}
+      <div className="bg-[#FF3F6C] px-4 py-1.5 text-center text-[10px] font-bold uppercase tracking-[0.1em] text-white sm:text-[11px] sm:tracking-[0.12em]">
+        <span className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5">
+          <span>Built by Team The Cyber Spider &bull; Myntra Campus Hackathon 2026</span>
+          <span className="hidden opacity-60 md:inline">|</span>
+          <span className="hidden md:inline">10% Off Complete Outfit Bundles</span>
+        </span>
       </div>
 
       {/* Sleek Sticky Dark Glass Navbar */}
