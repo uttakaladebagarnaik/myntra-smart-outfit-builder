@@ -1,15 +1,16 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
+  ArrowLeftRight,
   Bookmark,
   Check,
   Copy,
   Heart,
   Link2,
+  Plus,
   RotateCcw,
   Shuffle,
   Trash2,
-  X,
 } from 'lucide-react';
 import { PRODUCT_MAP, PRODUCTS } from '../data/products';
 import { useStore } from '../context/StoreContext';
@@ -169,10 +170,20 @@ export function OutfitBuilder() {
     showToast(`Styled a ${occ} look`, 'info');
   };
 
-  const slots: Array<{ key: ActivePickerSlot; label: string; product: Product | null }> = [
-    { key: 'top', label: 'Topwear', product: selectedTop },
-    { key: 'bottom', label: 'Bottomwear', product: selectedBottom },
-    { key: 'footwearOrAccessory', label: 'Footwear / Acc.', product: selectedExtra },
+  const slots: Array<{
+    key: ActivePickerSlot;
+    label: string;
+    emptyPrompt: string;
+    product: Product | null;
+  }> = [
+    { key: 'top', label: 'Topwear', emptyPrompt: 'Pick topwear', product: selectedTop },
+    { key: 'bottom', label: 'Bottomwear', emptyPrompt: 'Pick bottomwear', product: selectedBottom },
+    {
+      key: 'footwearOrAccessory',
+      label: 'Footwear / Acc.',
+      emptyPrompt: 'Pick footwear',
+      product: selectedExtra,
+    },
   ];
 
   const handleLoadSaved = (saved: SavedOutfit) => {
@@ -250,9 +261,9 @@ export function OutfitBuilder() {
               </span>
             </div>
 
-            {/* 3 Outfit Slots with Snappy Spring Scale/Slide Transitions */}
+            {/* 3 Outfit Slots with Swap / Remove Actions & Clickable Empty States */}
             <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
-              {slots.map(({ key, label, product }, idx) => {
+              {slots.map(({ key, label, emptyPrompt, product }, idx) => {
                 const isFocused = activeSlot === key;
                 return (
                   <div
@@ -264,28 +275,45 @@ export function OutfitBuilder() {
                       if (e.key === 'Enter' || e.key === ' ') setActiveSlot(key);
                     }}
                     className={cn(
-                      'flex cursor-pointer flex-col overflow-hidden rounded-2xl border-2 bg-white text-[#0B0B0D] transition-all',
+                      'group/slot flex cursor-pointer flex-col overflow-hidden rounded-2xl border-2 bg-white text-[#0B0B0D] transition-all',
                       isFocused
                         ? 'border-[#FF3F6C] shadow-lg shadow-[#FF3F6C]/20'
                         : 'border-white/10 hover:border-white/40'
                     )}
                   >
-                    <div className="flex items-center justify-between border-b border-neutral-100 px-3 py-2">
-                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-neutral-500">
+                    <div className="flex items-center justify-between gap-1 border-b border-neutral-100 px-3 py-2">
+                      <span className="truncate text-[10px] font-extrabold uppercase tracking-wider text-neutral-500">
                         0{idx + 1} &bull; {label}
                       </span>
                       {product && (
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            clearOutfitSlot(key);
-                          }}
-                          aria-label={`Remove ${product.name}`}
-                          className="text-neutral-400 transition hover:text-[#FF3F6C]"
-                        >
-                          <X className="h-3.5 w-3.5" />
-                        </button>
+                        <div className="flex shrink-0 items-center gap-1">
+                          <button
+                            type="button"
+                            title={`Swap ${label.toLowerCase()}`}
+                            aria-label={`Swap ${product.name}`}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setActiveSlot(key);
+                              showToast(`Select a replacement from ${label}`, 'info');
+                            }}
+                            className="inline-flex items-center gap-1 rounded-md bg-neutral-100 px-1.5 py-0.5 text-[10px] font-bold text-neutral-700 transition hover:bg-[#0B0B0D] hover:text-white"
+                          >
+                            <ArrowLeftRight className="h-2.5 w-2.5" />
+                            <span>Swap</span>
+                          </button>
+                          <button
+                            type="button"
+                            title="Remove from board"
+                            aria-label={`Remove ${product.name}`}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              clearOutfitSlot(key);
+                            }}
+                            className="rounded-md p-1 text-neutral-400 transition hover:bg-[#FF3F6C]/10 hover:text-[#FF3F6C]"
+                          >
+                            <Trash2 className="h-3 w-3" />
+                          </button>
+                        </div>
                       )}
                     </div>
 
@@ -315,18 +343,29 @@ export function OutfitBuilder() {
                           </div>
                         </motion.div>
                       ) : (
-                        <motion.div
+                        <motion.button
+                          type="button"
                           key={`empty-${key}`}
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
                           exit={{ opacity: 0 }}
                           transition={FADE_TRANSITION}
-                          className="flex aspect-[3/4] flex-col items-center justify-center bg-neutral-50 px-3 text-center"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setActiveSlot(key);
+                          }}
+                          className="flex aspect-[3/4] w-full flex-col items-center justify-center border-2 border-dashed border-neutral-300 bg-[#F7F5F2] px-4 text-center transition-colors hover:border-[#FF3F6C] hover:bg-[#FF3F6C]/5"
                         >
-                          <p className="text-xs font-bold text-neutral-400">
-                            Pick {label.toLowerCase()}
-                          </p>
-                        </motion.div>
+                          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-dashed border-neutral-400 bg-white text-neutral-600 transition group-hover/slot:border-[#FF3F6C] group-hover/slot:text-[#FF3F6C]">
+                            <Plus className="h-4 w-4" />
+                          </span>
+                          <span className="mt-3 text-xs font-extrabold text-[#0B0B0D]">
+                            + {emptyPrompt}
+                          </span>
+                          <span className="mt-1 text-[10px] font-medium text-neutral-500">
+                            Opens shelf tab
+                          </span>
+                        </motion.button>
                       )}
                     </AnimatePresence>
                   </div>

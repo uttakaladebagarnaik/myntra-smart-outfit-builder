@@ -27,11 +27,23 @@ export function Toast() {
             <Check className="h-4 w-4 shrink-0 text-[#059669]" />
           )}
           <span className="truncate">{toast.text}</span>
+          {toast.actionLabel && toast.onAction && (
+            <button
+              type="button"
+              onClick={() => {
+                toast.onAction?.();
+                dismissToast();
+              }}
+              className="ml-1 shrink-0 rounded-full bg-[#FF3F6C] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#E62E59]"
+            >
+              {toast.actionLabel}
+            </button>
+          )}
           <button
             type="button"
             onClick={dismissToast}
             aria-label="Dismiss notification"
-            className="ml-1 rounded-full p-0.5 text-neutral-400 transition-colors hover:bg-white/10 hover:text-white"
+            className="ml-0.5 rounded-full p-0.5 text-neutral-400 transition-colors hover:bg-white/10 hover:text-white"
           >
             <X className="h-3.5 w-3.5" />
           </button>

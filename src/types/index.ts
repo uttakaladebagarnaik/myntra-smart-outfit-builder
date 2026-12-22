@@ -105,6 +105,8 @@ export interface ToastMessage {
   id: string;
   text: string;
   type?: 'success' | 'info' | 'warning';
+  actionLabel?: string;
+  onAction?: () => void;
 }
 
 export interface StylistMessage {

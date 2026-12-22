@@ -81,7 +81,11 @@ interface StoreContextValue {
 
   // Toast
   toast: ToastMessage | null;
-  showToast: (text: string, type?: ToastMessage['type']) => void;
+  showToast: (
+    text: string,
+    type?: ToastMessage['type'],
+    action?: { actionLabel: string; onAction: () => void }
+  ) => void;
   dismissToast: () => void;
 }
 
@@ -130,8 +134,21 @@ function getInitialOutfitFromUrl(): { selection: OutfitSelection; loadedFromUrl:
     }
   }
 
+  const stored = readStorage<OutfitSelection>('outfit', DEFAULT_OUTFIT);
   return {
-    selection: readStorage<OutfitSelection>('outfit', DEFAULT_OUTFIT),
+    selection: {
+      top: stored?.top && PRODUCT_MAP[stored.top]?.category === 'Tops' ? stored.top : DEFAULT_OUTFIT.top,
+      bottom:
+        stored?.bottom && PRODUCT_MAP[stored.bottom]?.category === 'Bottoms'
+          ? stored.bottom
+          : DEFAULT_OUTFIT.bottom,
+      footwearOrAccessory:
+        stored?.footwearOrAccessory &&
+        (PRODUCT_MAP[stored.footwearOrAccessory]?.category === 'Footwear' ||
+          PRODUCT_MAP[stored.footwearOrAccessory]?.category === 'Accessories')
+          ? stored.footwearOrAccessory
+          : DEFAULT_OUTFIT.footwearOrAccessory,
+    },
     loadedFromUrl: false,
   };
 }
@@ -171,9 +188,22 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setSearchInputTrigger((n) => n + 1);
   }, []);
 
-  const showToast = useCallback((text: string, type: ToastMessage['type'] = 'success') => {
-    setToast({ id: String(Date.now()) + Math.random(), text, type });
-  }, []);
+  const showToast = useCallback(
+    (
+      text: string,
+      type: ToastMessage['type'] = 'success',
+      action?: { actionLabel: string; onAction: () => void }
+    ) => {
+      setToast({
+        id: String(Date.now()) + Math.random(),
+        text,
+        type,
+        actionLabel: action?.actionLabel,
+        onAction: action?.onAction,
+      });
+    },
+    []
+  );
 
   const dismissToast = useCallback(() => {
     setToast(null);
@@ -181,7 +211,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!toast) return;
-    const timer = window.setTimeout(() => setToast(null), 3200);
+    const duration = toast.onAction ? 5000 : 3200;
+    const timer = window.setTimeout(() => setToast(null), duration);
     return () => window.clearTimeout(timer);
   }, [toast]);
 
@@ -215,14 +246,37 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     [showToast]
   );
 
-  const clearOutfitSlot = useCallback((slot: keyof OutfitSelection) => {
-    setOutfit((prev) => ({ ...prev, [slot]: null }));
-  }, []);
+  const clearOutfitSlot = useCallback(
+    (slot: keyof OutfitSelection) => {
+      const removedId = outfit[slot];
+      if (!removedId) return;
+      const removedProduct = PRODUCT_MAP[removedId];
+      setOutfit((prev) => ({ ...prev, [slot]: null }));
+      showToast(
+        `Removed ${removedProduct ? `"${removedProduct.name}"` : 'item'} from board`,
+        'info',
+        {
+          actionLabel: 'Undo',
+          onAction: () => {
+            setOutfit((curr) => ({ ...curr, [slot]: removedId }));
+          },
+        }
+      );
+    },
+    [outfit, showToast]
+  );
 
   const clearOutfit = useCallback(() => {
+    if (!outfit.top && !outfit.bottom && !outfit.footwearOrAccessory) return;
+    const snapshot = { ...outfit };
     setOutfit({ top: null, bottom: null, footwearOrAccessory: null });
-    showToast('Cleared outfit lookbook slots', 'info');
-  }, [showToast]);
+    showToast('Cleared outfit board', 'info', {
+      actionLabel: 'Undo',
+      onAction: () => {
+        setOutfit(snapshot);
+      },
+    });
+  }, [outfit, showToast]);
 
   const loadOutfitIds = useCallback(
     (
