@@ -9,54 +9,47 @@ import { CartDrawer } from './components/CartDrawer';
 import { StoreInsights } from './components/StoreInsights';
 import { StylistChat } from './components/StylistChat';
 import { Toast } from './components/Toast';
-import { AmbientBackground } from './components/motion/AmbientBackground';
-import { CustomCursor } from './components/motion/CustomCursor';
-import { SmoothScrollProvider } from './components/motion/SmoothScroll';
-import { LUXE_EASE } from './components/motion/MotionPrimitives';
+import { FADE_TRANSITION } from './utils/motion';
 
 function AppShell() {
   const { activeTab } = useStore();
 
   return (
-    <SmoothScrollProvider>
-      <div className="relative flex min-h-screen flex-col text-[#282C3F]">
-        <AmbientBackground />
-        <CustomCursor />
-        <Navbar />
+    <div className="flex min-h-screen flex-col bg-white text-neutral-900">
+      <Navbar />
 
-        <main className="relative z-10 flex-1">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeTab}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.3, ease: LUXE_EASE }}
-            >
-              {activeTab === 'catalog' && <Catalog />}
-              {activeTab === 'builder' && <OutfitBuilder />}
-              {activeTab === 'size-advisor' && <SizeAdvisor />}
-              {activeTab === 'cart' && <CartCheckout />}
-              {activeTab === 'insights' && <StoreInsights />}
-            </motion.div>
-          </AnimatePresence>
-        </main>
+      <main className="flex-1">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeTab}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={FADE_TRANSITION}
+          >
+            {activeTab === 'catalog' && <Catalog />}
+            {activeTab === 'builder' && <OutfitBuilder />}
+            {activeTab === 'size-advisor' && <SizeAdvisor />}
+            {activeTab === 'cart' && <CartCheckout />}
+            {activeTab === 'insights' && <StoreInsights />}
+          </motion.div>
+        </AnimatePresence>
+      </main>
 
-        <footer className="relative z-10 border-t border-[#EAEAEC]/80 bg-white/75 py-6 text-center text-xs text-[#7E818C] backdrop-blur">
-          <p className="font-semibold text-[#535766]">
-            StyleMatch AI — Myntra Smart Outfit Builder &amp; Size-Confidence Storefront
+      <footer className="border-t border-neutral-200 bg-neutral-50 py-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 text-xs text-neutral-500 sm:flex-row sm:px-6 lg:px-8">
+          <p className="font-medium text-neutral-700">
+            StyleMatch Studio — Curated Outfit Builder &amp; Size Guide
           </p>
-          <p className="mt-1">
-            Built for Myntra Campus Hackathon 2026 · React + Framer Motion + Lenis
-          </p>
-        </footer>
+          <p>Demo storefront · Prices in INR · Local browser storage</p>
+        </div>
+      </footer>
 
-        <SizeAdvisorModal />
-        <CartDrawer />
-        <StylistChat />
-        <Toast />
-      </div>
-    </SmoothScrollProvider>
+      <SizeAdvisorModal />
+      <CartDrawer />
+      <StylistChat />
+      <Toast />
+    </div>
   );
 }
 

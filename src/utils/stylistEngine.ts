@@ -4,10 +4,10 @@ import { formatINR } from './format';
 
 function detectOccasion(query: string): Occasion {
   const lower = query.toLowerCase();
-  if (/(party|club|cocktail|night|date|evening|wedding reception|dinner)/.test(lower)) {
+  if (/(party|club|cocktail|night|date|evening|reception|dinner)/.test(lower)) {
     return 'Party';
   }
-  if (/(office|work|formal|interview|meeting|corporate|boardroom|blazer|business)/.test(lower)) {
+  if (/(office|work|formal|interview|meeting|corporate|blazer|business)/.test(lower)) {
     return 'Office';
   }
   if (/(ethnic|festive|diwali|kurta|puja|traditional|wedding|sangeet|palazzo|indian)/.test(lower)) {
@@ -18,13 +18,18 @@ function detectOccasion(query: string): Occasion {
 
 function detectBudget(query: string): number | null {
   const cleaned = query.replace(/,/g, '');
-  const match = cleaned.match(/(?:under|below|within|budget|max|<=|less than|around)?\s*₹?\s*(\d{4,5})\b/i);
+  const match = cleaned.match(
+    /(?:under|below|within|budget|max|<=|less than|around)?\s*₹?\s*(\d{4,5})\b/i
+  );
   if (!match) return null;
   const num = Number(match[1]);
   return Number.isFinite(num) && num >= 1000 ? num : null;
 }
 
-function pickBestCombination(occasion: Occasion, budget: number | null): {
+function pickBestCombination(
+  occasion: Occasion,
+  budget: number | null
+): {
   top: Product;
   bottom: Product;
   extra: Product;
@@ -36,8 +41,13 @@ function pickBestCombination(occasion: Occasion, budget: number | null): {
     (p) => p.category === 'Footwear' || p.category === 'Accessories'
   );
 
-  // Score every 3-piece combo by occasion alignment + rating + budget friendliness
-  let bestCombo: { top: Product; bottom: Product; extra: Product; score: number; withinBudget: boolean } | null = null;
+  let bestCombo: {
+    top: Product;
+    bottom: Product;
+    extra: Product;
+    score: number;
+    withinBudget: boolean;
+  } | null = null;
 
   for (const top of tops) {
     for (const bottom of bottoms) {
@@ -54,7 +64,7 @@ function pickBestCombination(occasion: Occasion, budget: number | null): {
 
         if (budget) {
           if (discounted <= budget) {
-            score += 40 - (budget - discounted) * 0.005; // prefer richest look still under budget
+            score += 40 - (budget - discounted) * 0.005;
           } else {
             score -= (discounted - budget) * 0.05;
           }
@@ -78,17 +88,17 @@ function pickBestCombination(occasion: Occasion, budget: number | null): {
 }
 
 const STYLING_NOTES: Record<Occasion, string> = {
-  Party: 'Fluid dark tones balanced with statement accessories give an effortless evening silhouette.',
-  Office: 'Crisp tailoring meets cushioned comfort — sharp from morning stand-ups to post-work coffee.',
-  Ethnic: 'Breathable festive textures with subtle metallic accents for effortless all-day elegance.',
-  Casual: 'Relaxed, versatile layering pieces that transition easily from campus to weekend plans.',
+  Party: 'Dark fluid fabrics paired with clean metallic accents for an understated evening look.',
+  Office: 'Crisp tailoring and cushioned footwear designed for long workdays.',
+  Ethnic: 'Breathable festive weaves finished with subtle zari detail.',
+  Casual: 'Relaxed everyday staples that layer easily from morning to evening.',
 };
 
 const OCCASION_TITLES: Record<Occasion, string> = {
-  Party: 'After-Hours Party Edit',
-  Office: 'Modern Boardroom Set',
-  Ethnic: 'Festive Celebration Look',
-  Casual: 'Effortless Everyday Combo',
+  Party: 'Evening Edit',
+  Office: 'Workwear Set',
+  Ethnic: 'Festive Pairing',
+  Casual: 'Everyday Look',
 };
 
 export function generateStylistReply(userText: string): StylistMessage {
@@ -99,13 +109,13 @@ export function generateStylistReply(userText: string): StylistMessage {
   const totalPrice = top.price + bottom.price + extra.price;
   const discountedPrice = Math.round(totalPrice * 0.9);
 
-  let intro = `Here's a curated **${occasion}** look built straight from the StyleMatch catalog`;
+  let intro = `Here is a ${occasion.toLowerCase()} pairing from our current catalog`;
   if (budget) {
     intro += withinBudget
-      ? ` — coming in under your **${formatINR(budget)}** budget with the 10% bundle discount!`
-      : ` — our closest value match near **${formatINR(budget)}** after the 10% bundle discount.`;
+      ? `, within your ${formatINR(budget)} budget after the 10% bundle discount.`
+      : ` — our closest pairing to ${formatINR(budget)} after the 10% bundle discount.`;
   } else {
-    intro += ` with an automatic **10% bundle discount**!`;
+    intro += `, with 10% off when bought together.`;
   }
 
   return {
