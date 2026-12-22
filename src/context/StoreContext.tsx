@@ -73,6 +73,12 @@ interface StoreContextValue {
     sizePurchased: Size;
   }) => void;
 
+  // Catalog Search Trigger
+  catalogSearchQuery: string;
+  setCatalogSearchQuery: (q: string) => void;
+  searchInputTrigger: number;
+  requestSearchFocus: () => void;
+
   // Toast
   toast: ToastMessage | null;
   showToast: (text: string, type?: ToastMessage['type']) => void;
@@ -156,7 +162,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   );
   const [fitModalProduct, setFitModalProduct] = useState<Product | null>(null);
   const [isCartDrawerOpen, setIsCartDrawerOpen] = useState(false);
+  const [catalogSearchQuery, setCatalogSearchQuery] = useState('');
+  const [searchInputTrigger, setSearchInputTrigger] = useState(0);
   const [toast, setToast] = useState<ToastMessage | null>(null);
+
+  const requestSearchFocus = useCallback(() => {
+    setActiveTab('catalog');
+    setSearchInputTrigger((n) => n + 1);
+  }, []);
 
   const showToast = useCallback((text: string, type: ToastMessage['type'] = 'success') => {
     setToast({ id: String(Date.now()) + Math.random(), text, type });
@@ -504,6 +517,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       feedbackList,
       placeOrder,
       submitOrderFeedback,
+      catalogSearchQuery,
+      setCatalogSearchQuery,
+      searchInputTrigger,
+      requestSearchFocus,
       toast,
       showToast,
       dismissToast,
@@ -539,6 +556,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       feedbackList,
       placeOrder,
       submitOrderFeedback,
+      catalogSearchQuery,
+      setCatalogSearchQuery,
+      searchInputTrigger,
+      requestSearchFocus,
       toast,
       showToast,
       dismissToast,

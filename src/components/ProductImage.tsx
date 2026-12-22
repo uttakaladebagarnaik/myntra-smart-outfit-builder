@@ -14,14 +14,12 @@ export function ProductImage({ src, alt, className }: ProductImageProps) {
     return (
       <div
         className={cn(
-          'flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#FFF1F4] via-[#F5F5F6] to-[#FFE4EA] p-4 text-center',
+          'flex h-full w-full flex-col items-center justify-center bg-[#F3F1ED] p-4 text-center',
           className
         )}
       >
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FF3F6C] text-xl font-extrabold text-white shadow-sm">
-          M
-        </div>
-        <p className="mt-2 line-clamp-2 text-xs font-semibold text-[#535766]">{alt}</p>
+        <span className="font-editorial text-xl tracking-[0.06em] text-[#141414]">SM</span>
+        <p className="mt-1.5 line-clamp-2 text-[11px] font-medium text-[#6B6B6B]">{alt}</p>
       </div>
     );
   }

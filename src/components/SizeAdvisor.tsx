@@ -7,7 +7,7 @@ import type { PreferredFit, Product } from '../types';
 import { cn, formatINR } from '../utils/format';
 import { calculateSizeRecommendation, SIZE_GUIDE_ROWS } from '../utils/sizeCalculator';
 import { ProductImage } from './ProductImage';
-import { DRAWER_TRANSITION, FADE_TRANSITION } from '../utils/motion';
+import { DRAWER_TRANSITION, EDITORIAL_EASE, FADE_TRANSITION } from '../utils/motion';
 
 interface SizeAdvisorContentProps {
   product?: Product | null;
@@ -16,8 +16,8 @@ interface SizeAdvisorContentProps {
 }
 
 const FIT_OPTIONS: Array<{ value: PreferredFit; title: string; subtitle: string }> = [
-  { value: 'Slim', title: 'Slim', subtitle: 'Closer cut' },
-  { value: 'Regular', title: 'Regular', subtitle: 'Classic fit' },
+  { value: 'Slim', title: 'Slim', subtitle: 'Closer contour' },
+  { value: 'Regular', title: 'Regular', subtitle: 'Standard drape' },
   { value: 'Relaxed', title: 'Relaxed', subtitle: 'Extra room' },
 ];
 
@@ -46,6 +46,8 @@ function SizeAdvisorContent({ product, isModal = false, onClose }: SizeAdvisorCo
     [sizeProfile, activeProduct]
   );
 
+  const oneLineReason = `Based on ${sizeProfile.heightCm} cm, ${sizeProfile.weightKg} kg, and a ${sizeProfile.preferredFit.toLowerCase()} preference — ${activeProduct.fitNote}`;
+
   const handleApplyAndAdd = () => {
     setRecommendedSize(recommendation.size);
     setLastConfidence(recommendation.confidence);
@@ -60,37 +62,37 @@ function SizeAdvisorContent({ product, isModal = false, onClose }: SizeAdvisorCo
   const handleSaveProfileOnly = () => {
     setRecommendedSize(recommendation.size);
     setLastConfidence(recommendation.confidence);
-    showToast(`Saved default size: ${recommendation.size}`);
+    showToast(`Saved size ${recommendation.size} as your default`);
     if (isModal && onClose) onClose();
   };
 
   return (
-    <div className={cn('grid grid-cols-1 gap-6', !isModal && 'lg:grid-cols-12')}>
-      {/* Inputs */}
-      <div className={cn('space-y-5', !isModal && 'lg:col-span-7')}>
-        <div className="flex items-center gap-3.5 border border-neutral-200 bg-neutral-50 p-3.5">
-          <div className="h-16 w-12 shrink-0 overflow-hidden bg-neutral-200/60">
+    <div className={cn('grid grid-cols-1 gap-8', !isModal && 'lg:grid-cols-12')}>
+      {/* Left: Clean Slider Inputs */}
+      <div className={cn('space-y-6', !isModal && 'lg:col-span-6')}>
+        <div className="flex items-center gap-4 border border-neutral-200/80 bg-white p-4">
+          <div className="h-16 w-12 shrink-0 overflow-hidden bg-neutral-100">
             <ProductImage src={activeProduct.image} alt={activeProduct.name} />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-neutral-500">
-              Item
+            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6B6B6B]">
+              Garment Reference
             </p>
             {product ? (
               <>
-                <p className="truncate text-sm font-medium text-neutral-900">
+                <p className="truncate text-sm font-semibold text-[#141414]">
                   {product.brand} — {product.name}
                 </p>
-                <p className="text-xs text-neutral-500">
-                  {formatINR(product.price)} · Sizes: {product.sizes.join(', ')}
+                <p className="text-xs text-[#6B6B6B]">
+                  {formatINR(product.price)} · Available: {product.sizes.join(' / ')}
                 </p>
               </>
             ) : (
               <select
                 value={selectedProductId}
                 onChange={(e) => setSelectedProductId(e.target.value)}
-                aria-label="Select item for size guide"
-                className="mt-1 w-full border border-neutral-200 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-900 outline-none focus:border-neutral-900"
+                aria-label="Select item"
+                className="mt-1 w-full border border-neutral-200/80 bg-[#FAF9F7] px-2.5 py-1.5 text-xs font-medium text-[#141414] outline-none focus:border-[#141414]"
               >
                 {PRODUCTS.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -102,13 +104,13 @@ function SizeAdvisorContent({ product, isModal = false, onClose }: SizeAdvisorCo
           </div>
         </div>
 
-        {/* Height */}
-        <div className="border border-neutral-200 bg-white p-4">
-          <div className="flex items-center justify-between">
-            <label htmlFor="height-range" className="text-xs font-medium text-neutral-900">
-              Height (cm)
+        {/* Height Slider */}
+        <div className="border border-neutral-200/80 bg-white p-5">
+          <div className="flex items-baseline justify-between">
+            <label htmlFor="height-range" className="text-xs font-semibold uppercase tracking-[0.1em] text-[#141414]">
+              Height
             </label>
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-baseline gap-1">
               <input
                 type="number"
                 min={140}
@@ -121,9 +123,9 @@ function SizeAdvisorContent({ product, isModal = false, onClose }: SizeAdvisorCo
                   })
                 }
                 aria-label="Height in centimeters"
-                className="w-16 border border-neutral-200 bg-neutral-50 px-2 py-1 text-center text-sm font-semibold tabular-nums text-neutral-900 outline-none focus:border-neutral-900 focus:bg-white"
+                className="w-16 border-b border-neutral-300 bg-transparent pb-0.5 text-right font-editorial text-3xl text-[#141414] outline-none focus:border-[#141414]"
               />
-              <span className="text-xs text-neutral-500">cm</span>
+              <span className="text-xs text-[#6B6B6B]">cm</span>
             </div>
           </div>
           <input
@@ -135,22 +137,22 @@ function SizeAdvisorContent({ product, isModal = false, onClose }: SizeAdvisorCo
             onChange={(e) =>
               setSizeProfile({ ...sizeProfile, heightCm: Number(e.target.value) })
             }
-            className="mt-3 h-1 w-full cursor-pointer appearance-none bg-neutral-200 accent-neutral-900"
+            className="mt-4 h-1 w-full cursor-pointer appearance-none bg-neutral-200 accent-[#141414]"
           />
-          <div className="mt-1.5 flex justify-between text-[10px] text-neutral-400">
+          <div className="mt-2 flex justify-between text-[10px] text-[#6B6B6B]">
             <span>145 cm</span>
             <span>175 cm</span>
             <span>205 cm</span>
           </div>
         </div>
 
-        {/* Weight */}
-        <div className="border border-neutral-200 bg-white p-4">
-          <div className="flex items-center justify-between">
-            <label htmlFor="weight-range" className="text-xs font-medium text-neutral-900">
-              Weight (kg)
+        {/* Weight Slider */}
+        <div className="border border-neutral-200/80 bg-white p-5">
+          <div className="flex items-baseline justify-between">
+            <label htmlFor="weight-range" className="text-xs font-semibold uppercase tracking-[0.1em] text-[#141414]">
+              Weight
             </label>
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-baseline gap-1">
               <input
                 type="number"
                 min={40}
@@ -163,9 +165,9 @@ function SizeAdvisorContent({ product, isModal = false, onClose }: SizeAdvisorCo
                   })
                 }
                 aria-label="Weight in kilograms"
-                className="w-16 border border-neutral-200 bg-neutral-50 px-2 py-1 text-center text-sm font-semibold tabular-nums text-neutral-900 outline-none focus:border-neutral-900 focus:bg-white"
+                className="w-16 border-b border-neutral-300 bg-transparent pb-0.5 text-right font-editorial text-3xl text-[#141414] outline-none focus:border-[#141414]"
               />
-              <span className="text-xs text-neutral-500">kg</span>
+              <span className="text-xs text-[#6B6B6B]">kg</span>
             </div>
           </div>
           <input
@@ -177,19 +179,21 @@ function SizeAdvisorContent({ product, isModal = false, onClose }: SizeAdvisorCo
             onChange={(e) =>
               setSizeProfile({ ...sizeProfile, weightKg: Number(e.target.value) })
             }
-            className="mt-3 h-1 w-full cursor-pointer appearance-none bg-neutral-200 accent-neutral-900"
+            className="mt-4 h-1 w-full cursor-pointer appearance-none bg-neutral-200 accent-[#141414]"
           />
-          <div className="mt-1.5 flex justify-between text-[10px] text-neutral-400">
+          <div className="mt-2 flex justify-between text-[10px] text-[#6B6B6B]">
             <span>40 kg</span>
             <span>85 kg</span>
             <span>130 kg</span>
           </div>
         </div>
 
-        {/* Fit Preference */}
+        {/* Segmented Fit Toggle */}
         <div>
-          <p className="mb-2 text-xs font-medium text-neutral-900">Preferred Fit</p>
-          <div className="grid grid-cols-3 gap-2">
+          <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#141414]">
+            Fit Preference
+          </p>
+          <div className="grid grid-cols-3 border border-neutral-200/80 bg-white p-1">
             {FIT_OPTIONS.map((option) => {
               const selected = sizeProfile.preferredFit === option.value;
               return (
@@ -198,17 +202,17 @@ function SizeAdvisorContent({ product, isModal = false, onClose }: SizeAdvisorCo
                   type="button"
                   onClick={() => setSizeProfile({ ...sizeProfile, preferredFit: option.value })}
                   className={cn(
-                    'border p-3 text-left transition-colors',
+                    'py-2.5 text-center transition-colors',
                     selected
-                      ? 'border-neutral-900 bg-neutral-900 text-white'
-                      : 'border-neutral-200 bg-white text-neutral-900 hover:border-neutral-400'
+                      ? 'bg-[#141414] text-white'
+                      : 'text-[#6B6B6B] hover:text-[#141414]'
                   )}
                 >
                   <p className="text-xs font-semibold">{option.title}</p>
                   <p
                     className={cn(
                       'mt-0.5 text-[10px]',
-                      selected ? 'text-neutral-300' : 'text-neutral-500'
+                      selected ? 'text-white/70' : 'text-[#6B6B6B]'
                     )}
                   >
                     {option.subtitle}
@@ -220,78 +224,74 @@ function SizeAdvisorContent({ product, isModal = false, onClose }: SizeAdvisorCo
         </div>
       </div>
 
-      {/* Recommendation Panel */}
-      <div className={cn(!isModal && 'lg:col-span-5')}>
-        <div className="border border-neutral-200 bg-neutral-50 p-6">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <span className="inline-block border border-neutral-900 bg-neutral-900 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] text-white">
-                Recommended: {recommendation.size}
+      {/* Right: Luxury Tailoring Card */}
+      <div className={cn(!isModal && 'lg:col-span-6')}>
+        <div className="flex h-full flex-col justify-between border border-neutral-200/80 bg-white p-7 sm:p-9">
+          <div>
+            <div className="flex items-center justify-between border-b border-neutral-200/80 pb-4">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#6B6B6B]">
+                Tailoring Note
+              </p>
+              <span className="text-[11px] font-semibold text-[#0F766E]">
+                {recommendation.confidence}% Fit Confidence
               </span>
-              <div className="mt-4 flex items-baseline gap-2.5">
-                <span className="text-5xl font-semibold tracking-tight text-neutral-900">
+            </div>
+
+            <div className="mt-7 flex items-baseline justify-between gap-4">
+              <div>
+                <p className="text-xs font-medium text-[#6B6B6B]">Recommended Size</p>
+                <p className="font-editorial mt-1 text-7xl leading-none text-[#141414] sm:text-8xl">
                   {recommendation.size}
+                </p>
+              </div>
+              <div className="text-right">
+                <span className="inline-block border border-neutral-200/80 bg-[#FAF9F7] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#141414]">
+                  {sizeProfile.preferredFit} Fit
                 </span>
-                <span className="text-xs font-medium text-neutral-500">
-                  {sizeProfile.preferredFit} fit
-                </span>
+                <p className="mt-2 text-xs text-[#6B6B6B]">
+                  Fabric: {activeProduct.fabric}
+                </p>
               </div>
             </div>
-            <div className="text-right tabular-nums">
-              <p className="text-2xl font-semibold text-neutral-900">
-                {recommendation.confidence}%
-              </p>
-              <p className="text-[11px] text-neutral-500">Fit confidence</p>
+
+            {/* Refined Horizontal Confidence Bar */}
+            <div className="mt-8">
+              <div className="mb-2 flex justify-between text-[11px]">
+                <span className="font-medium text-[#6B6B6B]">Confidence scale</span>
+                <span className="font-semibold tabular-nums text-[#0F766E]">
+                  {recommendation.confidence}%
+                </span>
+              </div>
+              <div className="h-1.5 w-full overflow-hidden bg-neutral-200/80">
+                <motion.div
+                  initial={false}
+                  animate={{ width: `${recommendation.confidence}%` }}
+                  transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
+                  className="h-full bg-[#0F766E]"
+                />
+              </div>
             </div>
+
+            {/* Honest One-Line Reason */}
+            <p className="mt-6 border-l-2 border-[#0F766E] pl-4 text-[13px] leading-relaxed text-[#6B6B6B]">
+              {oneLineReason}
+            </p>
           </div>
 
-          {/* Clean, Honest Horizontal Fit Bar */}
-          <div className="mt-6">
-            <div className="mb-1.5 flex justify-between text-[11px] text-neutral-500">
-              <span>Confidence estimate</span>
-              <span className="font-medium tabular-nums text-neutral-900">
-                {recommendation.confidence}%
-              </span>
-            </div>
-            <div className="h-2 w-full overflow-hidden bg-neutral-200">
-              <motion.div
-                initial={false}
-                animate={{ width: `${recommendation.confidence}%` }}
-                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="h-full bg-[#FF3F6C]"
-              />
-            </div>
-          </div>
-
-          <p className="mt-4 border-t border-neutral-200 pt-4 text-xs leading-relaxed text-neutral-600">
-            {recommendation.explanation}
-          </p>
-
-          {recommendation.alternatives.length > 0 && (
-            <div className="mt-3 space-y-1">
-              {recommendation.alternatives.map((alt) => (
-                <p key={alt.size} className="text-[11px] text-neutral-500">
-                  <span className="font-semibold text-neutral-800">Size {alt.size}:</span>{' '}
-                  {alt.note}
-                </p>
-              ))}
-            </div>
-          )}
-
-          <div className="mt-6 space-y-2">
+          <div className="mt-8 space-y-2.5 border-t border-neutral-200/80 pt-6">
             <button
               type="button"
               onClick={handleApplyAndAdd}
-              className="w-full bg-[#FF3F6C] py-3 text-xs font-medium uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#E0325D]"
+              className="w-full bg-[#E11D48] py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#BE123C]"
             >
               Add Size {recommendation.size} to Bag
             </button>
             <button
               type="button"
               onClick={handleSaveProfileOnly}
-              className="inline-flex w-full items-center justify-center gap-1.5 border border-neutral-300 bg-white py-2.5 text-xs font-medium text-neutral-900 transition-colors hover:border-neutral-900"
+              className="inline-flex w-full items-center justify-center gap-1.5 border border-neutral-300 bg-white py-3 text-xs font-semibold text-[#141414] transition-colors hover:border-[#141414]"
             >
-              <Check className="h-3.5 w-3.5" />
+              <Check className="h-3.5 w-3.5 text-[#0F766E]" />
               Save as My Default Size
             </button>
           </div>
@@ -305,26 +305,24 @@ export function SizeAdvisor() {
   const { recommendedSize, lastConfidence } = useStore();
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:px-8">
-      <div className="flex flex-col justify-between gap-3 border-b border-neutral-200 pb-6 sm:flex-row sm:items-end">
+    <div className="mx-auto max-w-6xl px-4 pb-24 pt-10 sm:px-6 lg:px-8">
+      <div className="flex flex-col justify-between gap-3 border-b border-neutral-200/80 pb-6 sm:flex-row sm:items-end">
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-neutral-500">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6B6B6B]">
             Size Guide
           </p>
-          <h1 className="mt-1.5 text-2xl font-semibold tracking-[-0.02em] text-neutral-900 sm:text-3xl">
+          <h1 className="font-editorial mt-1 text-4xl leading-none text-[#141414] sm:text-5xl">
             Find Your Size
           </h1>
-          <p className="mt-1 text-sm text-neutral-600">
-            Enter your height, weight, and preferred fit for a straightforward size estimate based
-            on each item&apos;s cut.
+          <p className="mt-2 text-sm text-[#6B6B6B]">
+            Simple measurements paired with each garment&apos;s cut for an honest recommendation.
           </p>
         </div>
 
         {recommendedSize && (
-          <p className="text-xs text-neutral-600">
-            Saved size:{' '}
-            <span className="font-semibold text-neutral-900">{recommendedSize}</span>
-            {lastConfidence ? ` (${lastConfidence}% confidence)` : ''}
+          <p className="text-xs font-medium text-[#0F766E]">
+            Saved default: Size <strong>{recommendedSize}</strong>
+            {lastConfidence ? ` (${lastConfidence}%)` : ''}
           </p>
         )}
       </div>
@@ -334,36 +332,36 @@ export function SizeAdvisor() {
       </div>
 
       {/* Reference Table */}
-      <section className="mt-12 border border-neutral-200 bg-white">
-        <div className="border-b border-neutral-200 bg-neutral-50 px-5 py-3.5">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.1em] text-neutral-900">
+      <section className="mt-12 border border-neutral-200/80 bg-white">
+        <div className="border-b border-neutral-200/80 bg-[#FAF9F7] px-6 py-3.5">
+          <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#141414]">
             Measurement Reference
           </h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[520px] text-left text-xs">
-            <thead className="border-b border-neutral-200 bg-white text-[11px] font-medium uppercase tracking-[0.08em] text-neutral-500">
+            <thead className="border-b border-neutral-200/80 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#6B6B6B]">
               <tr>
-                <th className="px-5 py-3">Size</th>
-                <th className="px-5 py-3">Chest</th>
-                <th className="px-5 py-3">Waist</th>
-                <th className="px-5 py-3">Height</th>
-                <th className="px-5 py-3">Weight</th>
+                <th className="px-6 py-3.5">Size</th>
+                <th className="px-6 py-3.5">Chest</th>
+                <th className="px-6 py-3.5">Waist</th>
+                <th className="px-6 py-3.5">Height</th>
+                <th className="px-6 py-3.5">Weight</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-neutral-100 text-neutral-700">
+            <tbody className="divide-y divide-neutral-100 text-[#6B6B6B]">
               {SIZE_GUIDE_ROWS.map((row) => {
                 const isMine = recommendedSize === row.size;
                 return (
                   <tr
                     key={row.size}
-                    className={cn(isMine && 'bg-neutral-50 font-semibold text-neutral-900')}
+                    className={cn(isMine && 'bg-[#FAF9F7] font-semibold text-[#141414]')}
                   >
-                    <td className="px-5 py-3">{row.size}</td>
-                    <td className="px-5 py-3">{row.chest}</td>
-                    <td className="px-5 py-3">{row.waist}</td>
-                    <td className="px-5 py-3">{row.height}</td>
-                    <td className="px-5 py-3">{row.weight}</td>
+                    <td className="px-6 py-3.5 font-semibold text-[#141414]">{row.size}</td>
+                    <td className="px-6 py-3.5">{row.chest}</td>
+                    <td className="px-6 py-3.5">{row.waist}</td>
+                    <td className="px-6 py-3.5">{row.height}</td>
+                    <td className="px-6 py-3.5">{row.weight}</td>
                   </tr>
                 );
               })}
@@ -402,20 +400,20 @@ export function SizeAdvisorModal() {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={DRAWER_TRANSITION}
-            className="fixed bottom-0 right-0 top-0 z-50 flex w-full max-w-md flex-col bg-white shadow-xl"
+            className="fixed bottom-0 right-0 top-0 z-50 flex w-full max-w-md flex-col bg-[#FAF9F7] shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-neutral-200 px-5 py-4">
+            <div className="flex items-center justify-between border-b border-neutral-200/80 bg-white px-6 py-4">
               <div>
-                <h2 id="fit-drawer-title" className="text-sm font-semibold text-neutral-900">
-                  Size Guide
+                <h2 id="fit-drawer-title" className="font-editorial text-2xl leading-none text-[#141414]">
+                  Find Your Size
                 </h2>
-                <p className="text-xs text-neutral-500">{fitModalProduct.brand}</p>
+                <p className="mt-1 text-xs text-[#6B6B6B]">{fitModalProduct.brand}</p>
               </div>
               <button
                 type="button"
                 onClick={closeFitModal}
                 aria-label="Close size guide"
-                className="p-1 text-neutral-500 transition-colors hover:text-neutral-900"
+                className="p-1 text-[#6B6B6B] transition-colors hover:text-[#141414]"
               >
                 <X className="h-4 w-4" />
               </button>

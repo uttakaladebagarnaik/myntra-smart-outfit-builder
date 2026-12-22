@@ -15,16 +15,16 @@ function AppShell() {
   const { activeTab } = useStore();
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-neutral-900">
+    <div className="flex min-h-screen flex-col bg-[#FAF9F7] text-[#141414]">
       <Navbar />
 
       <main className="flex-1">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
             transition={FADE_TRANSITION}
           >
             {activeTab === 'catalog' && <Catalog />}
@@ -36,12 +36,15 @@ function AppShell() {
         </AnimatePresence>
       </main>
 
-      <footer className="border-t border-neutral-200 bg-neutral-50 py-8">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 text-xs text-neutral-500 sm:flex-row sm:px-6 lg:px-8">
-          <p className="font-medium text-neutral-700">
-            StyleMatch Studio — Curated Outfit Builder &amp; Size Guide
-          </p>
-          <p>Demo storefront · Prices in INR · Local browser storage</p>
+      <footer className="border-t border-neutral-200/80 bg-white">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-10 text-xs text-[#6B6B6B] sm:flex-row sm:px-6 lg:px-8">
+          <div className="flex items-baseline gap-3">
+            <span className="font-editorial text-xl tracking-[0.04em] text-[#141414]">
+              STYLEMATCH
+            </span>
+            <span>Curated outfits &amp; honest sizing.</span>
+          </div>
+          <p>Prices in INR · Free 14-day exchanges · Client-side demo storefront</p>
         </div>
       </footer>
 
