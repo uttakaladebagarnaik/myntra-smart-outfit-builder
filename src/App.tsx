@@ -3,6 +3,7 @@ import { Navbar } from './components/Navbar';
 import { Catalog } from './components/Catalog';
 import { OutfitBuilder } from './components/OutfitBuilder';
 import { SizeAdvisor, SizeAdvisorModal } from './components/SizeAdvisor';
+import { CartCheckout } from './components/CartCheckout';
 import { Toast } from './components/Toast';
 
 function AppShell() {
@@ -19,6 +20,8 @@ function AppShell() {
           <OutfitBuilder />
         ) : activeTab === 'size-advisor' ? (
           <SizeAdvisor />
+        ) : activeTab === 'cart' ? (
+          <CartCheckout />
         ) : (
           <div className="mx-auto max-w-4xl px-4 py-16 text-center">
             <h2 className="text-2xl font-extrabold text-[#282C3F] capitalize">
