@@ -1,94 +1,87 @@
-# StyleMatch AI — Myntra Smart Outfit Builder & Size-Confidence Storefront
+<div align="center">
 
-> **Myntra Campus Hackathon 2026** — A modern, zero-backend fashion commerce experience combining **mix-and-match outfit curation**, **shareable lookbook URLs**, **AI-assisted size confidence**, and a **closed-loop post-order fit-feedback dashboard**.
+# StyleMatch — Smart Outfit Builder & Size-Confidence Storefront
+
+![Team](https://img.shields.io/badge/Team_The_Cyber_Spider-Myntra_Campus_Hackathon_2026-FF3F6C?style=for-the-badge)
+
+![React](https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript_5.8-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite_6-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-0B0B0D?style=flat-square&logo=framer&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
+
+<br />
+
+**[Live Demo](https://myntra-smart-outfit-builder.vercel.app/)** &nbsp;&bull;&nbsp; **[GitHub Repository](https://github.com/uttakaladebagarnaik/myntra-smart-outfit-builder)**
+
+</div>
+
+---
+
+## Problem & Solution
+
+**The Problem:** Online fashion shoppers frequently hesitate over two questions: *"Will these pieces actually look good together?"* and *"Will this size fit me right?"* That uncertainty leads to abandoned carts, guesswork ordering, and costly size- or style-related returns.
+
+**The Solution:** **StyleMatch** brings together an interactive **Outfit Builder (Studio Board)**, a transparent **Size Guide & Fit Confidence Advisor**, and a **closed-loop post-order fit feedback dashboard** inside a crisp, zero-backend fashion storefront—helping shoppers buy complete looks with confidence while giving merchandisers live visibility into sizing pain points.
 
 ---
 
 ## Key Features
 
-### 1. Interactive Fashion Catalog & Smart Filters
-- **20 curated products** spanning **Tops, Bottoms, Footwear, and Accessories** with real high-resolution Unsplash imagery, Indian Rupee (`₹`) pricing, MRP discounts, star ratings, stock-aware sizes (`S / M / L / XL`), fabric notes, and occasion tags (`Casual`, `Ethnic`, `Party`, `Office`).
-- Real-time **multi-facet filtering** by Category, Occasion, Size Availability, Budget Range slider + quick caps, Sort order, and instant Search.
-- Quick actions on every card: **Add to Outfit**, **Check Fit**, and **Add to Cart**.
-
-### 2. Mix-and-Match Outfit Builder (Lookbook)
-- Combine **1 Top + 1 Bottom + 1 Footwear/Accessory** into a cohesive outfit with a live **Style Harmony %** gauge.
-- Automatic **10% bundle discount** preview when pairing 2 or more items.
-- **Save Outfit to Profile** with `localStorage` persistence and an interactive Saved Outfits gallery (with hearts/saves counter and reload support).
-- **Copy Shareable Outfit Link** encoding selections directly in URL query params (`?top=...&bottom=...&footwear=...`) — opening a shared URL automatically loads the outfit into the Builder with a toast notification.
-- One-click **Surprise Me** outfit shuffler and **Add Outfit Bundle to Bag**.
-
-### 3. Smart Size & Fit Confidence Advisor
-- Works both as a **dedicated tab** and as a **Check Fit modal** on any product card.
-- Inputs: **Height (cm)**, **Weight (kg)**, and **Preferred Fit** (`Slim` / `Regular` / `Relaxed`).
-- Calculates a **Recommended Size** (`S / M / L / XL`), **Fit Confidence %** with an animated progress bar, garment-specific explanation, stock-aware fallback handling, and alternative size suggestions.
-- **Apply Size & Add to Cart** saves your profile globally so the Catalog and Outfit Builder automatically pre-select your best size.
-
-### 4. Shopping Cart, Mock Checkout & Post-Order Fit Feedback Loop
-- Persistent shopping bag with quantity `− / +`, item removal, size & fit confidence badges, automatic 10% bundle discount calculation, and INR totals.
-- Full **Mock Checkout** flow (delivery form + `UPI` / `Card` / `COD` selector) generating realistic order confirmations.
-- **Closed-Loop Fit Feedback Form** (`Perfect Fit`, `Too Tight`, `Too Loose`, `Color Mismatch`, `Style Didn't Match`) that syncs directly into the Store Insights Dashboard in real time.
-
-### 5. Store Insights Dashboard
-- Live KPI cards: **Total Orders**, **Avg Fit Confidence %**, **Saved Outfits Count**, and **Perfect Fit Rate %**.
-- Responsive **SVG Donut Chart** + horizontal breakdown bars tracking **Top Sizing & Return Issues**.
-- **Engagement by Occasion** bar chart, **Most-Saved Outfits Leaderboard** (with 1-click *Load Look*), and a live **Recent Fit Feedback** stream.
-
-### 6. Bonus: AI Stylist Chat Widget
-- Floating bottom-right chat assistant powered by a rule-based occasion & budget parser (`src/utils/stylistEngine.ts`).
-- Handles natural prompts like *"party outfit under ₹3000"*, *"office wear look"*, or *"festive ethnic under ₹4500"*.
-- Returns rich visual outfit cards with a 1-click **Load in Builder** button.
-
----
-
-## Tech Stack
-
-| Layer | Technology |
+| Feature | Description |
 | --- | --- |
-| Framework | React 19 + TypeScript 5.8 |
-| Build Tool | Vite 6 |
-| Styling | Tailwind CSS v4 (Myntra-inspired `#FF3F6C` palette) |
-| Icons | Lucide React |
-| State & Persistence | React Context API + `localStorage` |
-| Sharing | URL SearchParams (`?top=&bottom=&footwear=`) |
-| Charts | Custom responsive SVG & CSS visualizations |
-| Deployment | Vercel-ready static SPA (`dist/`) |
+| **Interactive Fashion Catalog & Filters** | 20 curated fashion pieces across Tops, Bottoms, Footwear, and Accessories with high-resolution lookbook imagery, INR (`₹`) pricing, MRP discounts, ratings, and real-time filtering by **Category**, **Occasion**, **Budget**, **Size**, and **Search**. |
+| **Mix-and-Match Outfit Builder (Studio Board)** | Split-screen Obsidian/Ivory studio board pre-populated with a default 3-piece look so it never starts blank. Supports **Swap**, **Remove** with **1-click Undo toast**, clickable empty slot prompts, live **10% bundle discount** calculation with animated pricing, **`localStorage` saved looks**, and **shareable URL query links** (`?top=...&bottom=...&footwear=...`). |
+| **Size Guide & Fit Confidence Advisor** | Enter **Height (cm)**, **Weight (kg)**, and **Fit Preference** (`Slim` / `Regular` / `Relaxed`) to calculate a recommended size (`S / M / L / XL`), an animated **Fit Confidence %** bar, garment-specific explanation, stock-aware fallback, and a full measurement reference table. Accessible as a dedicated tab and slide-over drawer. |
+| **Bag, Mock Checkout & Fit Feedback Loop** | Spring-damped slide-over **Bag drawer** and full Checkout view with quantity `+/-`, remove, size & fit confidence tags, automatic 10% bundle discount, and `UPI` / `Card` / `COD` mock payment. Order confirmation includes a post-order fit feedback form (`Perfect Fit`, `Too Tight`, `Too Loose`, `Color Mismatch`, `Style Didn't Match`). |
+| **Live Store Insights Dashboard** | Bento-grid merchandising dashboard tracking **Total Orders**, **Avg Fit Confidence %**, **Saved Looks**, and **Perfect Fit Rate %**, paired with animated horizontal breakdown bars for **Top Sizing Issues**, **Occasion Demand**, a **Most-Saved Outfits** leaderboard, and a live feedback stream. |
+| **Floating Style Help Chat Widget** | Minimal fashion-editorial illustrated stylist avatar with hover tooltip opening a sleek slide-over drawer. Handles occasion & budget prompts (e.g., *"Office look under ₹3,000"*, *"Party outfit"*) and returns thumbnail recommendation cards with a **1-click "Load in Builder"** action. |
 
 ---
 
-## Architecture Overview
+## Tech Stack & Architecture
+
+- **Frontend:** React 19, TypeScript 5.8, Vite 6
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`), `Syne` + `Plus Jakarta Sans` (Google Fonts), Lucide Icons
+- **Motion:** Framer Motion (scroll-linked hero parallax, staggered `whileInView` reveals, `layoutId` active nav pill, animated chart bars, spring-damped drawers)
+- **Persistence & Sharing:** Client-side React Context + `localStorage` + URL `SearchParams`
+- **Deployment:** Vercel (static SPA, zero environment variables required)
 
 ```text
 myntra-smart-outfit-builder/
+├── index.html                  # Google Fonts (Syne & Plus Jakarta Sans) & metadata
 ├── public/
 │   └── favicon.svg
 ├── src/
-│   ├── components/
-│   │   ├── Catalog.tsx          # Hero, smart filters, search, 20-item product grid
-│   │   ├── OutfitBuilder.tsx    # 3-slot lookbook, bundle math, URL sharing, saved gallery
-│   │   ├── SizeAdvisor.tsx      # Dedicated tab + Check Fit modal + size guide table
-│   │   ├── CartCheckout.tsx     # Bag, mock checkout, order confirmation, fit feedback
-│   │   ├── StoreInsights.tsx    # Live KPIs, donut chart, occasion chart, leaderboard
-│   │   ├── StylistChat.tsx      # Floating AI stylist bubble & look cards
-│   │   ├── Navbar.tsx           # Sticky responsive navigation with live cart badge
-│   │   ├── ProductImage.tsx     # Image wrapper with graceful branded fallback
-│   │   └── Toast.tsx            # Global bottom-center notifications
-│   ├── context/
-│   │   └── StoreContext.tsx     # Unified state, URL sync, cart, orders, feedback, storage
 │   ├── data/
-│   │   ├── products.ts          # 20 curated fashion items across 4 categories
-│   │   └── seedData.ts          # Seeded outfits, orders & feedback for live analytics
-│   ├── types/
-│   │   └── index.ts             # Shared TypeScript interfaces and domain types
+│   │   ├── products.ts         # 20 curated products across 4 categories & 4 occasions
+│   │   └── seedData.ts         # Seeded orders, saved looks & feedback for live analytics
+│   ├── components/
+│   │   ├── Navbar.tsx          # Team announcement strip & sticky dark glass navigation
+│   │   ├── Catalog.tsx         # Obsidian parallax hero, filters & 3:4 product grid
+│   │   ├── OutfitBuilder.tsx   # Studio Board, quick picker shelf, URL sharing & archive
+│   │   ├── SizeAdvisor.tsx     # Dedicated Size Guide tab & slide-over Check Fit drawer
+│   │   ├── CartDrawer.tsx      # Spring slide-over shopping bag drawer
+│   │   ├── CartCheckout.tsx    # Full bag, mock checkout & post-order fit feedback form
+│   │   ├── StoreInsights.tsx   # Live KPI bento grid, animated bars & leaderboard
+│   │   ├── StylistChat.tsx     # Illustrated stylist avatar & Style Help drawer
+│   │   ├── AnimatedPrice.tsx   # Smooth ticking INR currency counter
+│   │   ├── ProductImage.tsx    # Image wrapper with graceful fallback state
+│   │   └── Toast.tsx           # Bottom-center toast notifications with Undo support
+│   ├── context/
+│   │   └── StoreContext.tsx    # Global state, URL hydration, cart, orders & persistence
 │   ├── utils/
-│   │   ├── format.ts            # INR currency formatter & helpers
-│   │   ├── storage.ts           # Typed localStorage helpers
-│   │   ├── sizeCalculator.ts    # Size & fit confidence prediction engine
-│   │   └── stylistEngine.ts     # Natural-language occasion/budget outfit matcher
-│   ├── App.tsx                  # Root layout shell & view switcher
-│   ├── index.css                # Tailwind v4 theme tokens & animations
-│   └── main.tsx                 # Vite entry point
-├── index.html
+│   │   ├── sizeCalculator.ts   # Size & fit confidence prediction engine
+│   │   ├── stylistEngine.ts    # Occasion & budget rule-based outfit matcher
+│   │   ├── motion.ts           # Shared easing curves & drawer spring presets
+│   │   ├── storage.ts          # Typed localStorage helpers
+│   │   └── format.ts           # INR currency, date & className helpers
+│   ├── types/
+│   │   └── index.ts            # Shared TypeScript interfaces
+│   ├── App.tsx                 # App shell with AnimatePresence tab transitions
+│   ├── index.css               # Tailwind v4 @import & custom design tokens
+│   └── main.tsx                # Application entry point
 ├── package.json
 ├── tsconfig.json
 └── vite.config.ts
@@ -96,7 +89,7 @@ myntra-smart-outfit-builder/
 
 ---
 
-## Local Setup
+## Getting Started (Local Setup)
 
 ```bash
 # 1. Clone the repository
@@ -109,37 +102,27 @@ npm install
 # 3. Start the development server
 npm run dev
 
-# 4. Run type-check & production build
+# 4. Run type-check and production build
 npm run build
-
-# 5. Preview production build locally
-npm run preview
 ```
 
----
-
-## Shareable Outfit Link Example
-
-Open the deployed app with query parameters to auto-populate the Outfit Builder:
-
-```text
-/?top=top-4&bottom=bot-4&footwear=acc-2
-```
+> **Try Shareable Outfit Links:** Append `?top=top-4&bottom=bot-4&footwear=acc-2` to the app URL to open the Studio Board pre-loaded with an evening party look.
 
 ---
 
-## Deployment (Vercel)
+## Team — The Cyber Spider
 
-This project requires **zero backend configuration or environment variables**.
-
-1. Import `uttakaladebagarnaik/myntra-smart-outfit-builder` into Vercel.
-2. Framework preset: **Vite**
-3. Build Command: `npm run build`
-4. Output Directory: `dist`
-5. Click **Deploy**.
+| Member | Role |
+| --- | --- |
+| **Uttakaladeba Garnaik** | Lead Full-Stack Developer & Deployment |
+| **Ashirbada Barik** | UI/UX Testing & Product Data |
+| **Aditya Anand** | Documentation & Demo Video |
 
 ---
 
-## License
+<div align="center">
 
-Built for the **Myntra Campus Hackathon 2026** for educational and demonstration purposes. All product data and checkout flows are mock/simulated client-side.
+Built by **Team The Cyber Spider** for **Myntra Campus Hackathon 2026**.<br />
+<sub>All product catalogs, orders, and checkout flows are simulated client-side for demonstration purposes.</sub>
+
+</div>
