@@ -2,6 +2,7 @@ import { StoreProvider, useStore } from './context/StoreContext';
 import { Navbar } from './components/Navbar';
 import { Catalog } from './components/Catalog';
 import { OutfitBuilder } from './components/OutfitBuilder';
+import { SizeAdvisor, SizeAdvisorModal } from './components/SizeAdvisor';
 import { Toast } from './components/Toast';
 
 function AppShell() {
@@ -16,6 +17,8 @@ function AppShell() {
           <Catalog />
         ) : activeTab === 'builder' ? (
           <OutfitBuilder />
+        ) : activeTab === 'size-advisor' ? (
+          <SizeAdvisor />
         ) : (
           <div className="mx-auto max-w-4xl px-4 py-16 text-center">
             <h2 className="text-2xl font-extrabold text-[#282C3F] capitalize">
@@ -42,6 +45,7 @@ function AppShell() {
         <p className="mt-1">Built for Myntra Campus Hackathon 2026 · Zero-backend Demo</p>
       </footer>
 
+      <SizeAdvisorModal />
       <Toast />
     </div>
   );
