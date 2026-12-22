@@ -15,16 +15,16 @@ function AppShell() {
   const { activeTab } = useStore();
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FAF9F7] text-[#141414]">
+    <div className="flex min-h-screen flex-col bg-[#F7F5F2] text-[#0B0B0D]">
       <Navbar />
 
       <main className="flex-1">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
+            exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
           >
             {activeTab === 'catalog' && <Catalog />}
@@ -36,15 +36,17 @@ function AppShell() {
         </AnimatePresence>
       </main>
 
-      <footer className="border-t border-neutral-200/80 bg-white">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-10 text-xs text-[#6B6B6B] sm:flex-row sm:px-6 lg:px-8">
-          <div className="flex items-baseline gap-3">
-            <span className="font-editorial text-xl tracking-[0.04em] text-[#141414]">
-              STYLEMATCH
+      <footer className="border-t border-white/10 bg-[#0B0B0D] text-neutral-400">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-10 text-xs sm:flex-row sm:px-6 lg:px-8">
+          <div className="flex items-center gap-3">
+            <span className="font-display text-lg font-extrabold tracking-wide text-white">
+              STYLEMATCH<span className="text-[#FF3F6C]">.</span>
             </span>
-            <span>Curated outfits &amp; honest sizing.</span>
+            <span className="text-neutral-500">Outfit Builder &amp; Size Guide</span>
           </div>
-          <p>Prices in INR · Free 14-day exchanges · Client-side demo storefront</p>
+          <p className="text-neutral-500">
+            Prices in INR &bull; 10% Off Complete Looks &bull; Free 14-Day Exchanges
+          </p>
         </div>
       </footer>
 

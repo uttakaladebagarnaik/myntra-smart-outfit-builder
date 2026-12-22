@@ -1,14 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --color-alabaster: #faf9f7;
-  --color-mat: #f3f1ed;
-  --color-ink: #141414;
-  --color-stone: #6b6b6b;
-  --color-crimson: #e11d48;
-  --color-crimson-dark: #be123c;
-  --color-emerald-fit: #0f766e;
-  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --color-obsidian: #0b0b0d;
+  --color-ivory: #f7f5f2;
+  --color-crimson: #ff3f6c;
+  --color-crimson-dark: #e62e59;
+  --color-emerald-fit: #059669;
+  --font-display: "Syne", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
@@ -16,20 +14,21 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #faf9f7;
-    color: #141414;
+    background-color: #f7f5f2;
+    color: #0b0b0d;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
     overflow-x: hidden;
-    background-color: #faf9f7;
+    background-color: #f7f5f2;
+    color: #0b0b0d;
   }
 }
 
-.font-editorial {
-  font-family: var(--font-serif);
+.font-display {
+  font-family: var(--font-display);
 }
 
 .no-scrollbar::-webkit-scrollbar {

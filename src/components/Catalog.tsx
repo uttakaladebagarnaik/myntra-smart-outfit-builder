@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
-import { Check, RotateCcw, Search, X } from 'lucide-react';
+import { Check, RotateCcw, Search, Star, X } from 'lucide-react';
 import { CATEGORIES, OCCASIONS, PRODUCTS, SIZES } from '../data/products';
 import { useStore } from '../context/StoreContext';
 import type { Category, Occasion, Product, Size } from '../types';
-import { cn, formatINR } from '../utils/format';
+import { cn, formatINR, getDiscountPercent } from '../utils/format';
 import { ProductImage } from './ProductImage';
 import { EDITORIAL_EASE } from '../utils/motion';
 
@@ -33,14 +33,14 @@ export function Catalog() {
   const collectionRef = useRef<HTMLElement | null>(null);
   const heroRef = useRef<HTMLElement | null>(null);
 
-  // Noticeable multi-speed vertical scroll parallax on Hero lookbook collage
+  // Scroll-linked parallax depth on staggered 3-photo hero collage
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ['start start', 'end start'],
   });
-  const colLeftY = useTransform(scrollYProgress, [0, 1], [0, -52]);
-  const colRightTopY = useTransform(scrollYProgress, [0, 1], [0, 58]);
-  const colRightBotY = useTransform(scrollYProgress, [0, 1], [0, -26]);
+  const colLeftY = useTransform(scrollYProgress, [0, 1], [0, -56]);
+  const colRightTopY = useTransform(scrollYProgress, [0, 1], [0, 60]);
+  const colRightBotY = useTransform(scrollYProgress, [0, 1], [0, -30]);
 
   useEffect(() => {
     if (searchInputTrigger > 0) {
@@ -111,157 +111,174 @@ export function Catalog() {
     collectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const collageMain = PRODUCTS[3];
-  const collageSecond = PRODUCTS[0];
-  const collageThird = PRODUCTS[7];
+  const heroMain = PRODUCTS[3];
+  const heroSecond = PRODUCTS[0];
+  const heroThird = PRODUCTS[7];
 
   return (
     <div>
-      {/* Full-Bleed Asymmetric Magazine Hero */}
-      <section ref={heroRef} className="overflow-hidden border-b border-neutral-200/80 bg-[#FAF9F7]">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
-          {/* Editorial Copy with Line-by-Line Staggered Reveal */}
-          <div className="lg:col-span-6">
+      {/* DRAMATIC DEEP OBSIDIAN FULL-WIDTH HERO */}
+      <section
+        ref={heroRef}
+        className="relative overflow-hidden border-b border-white/10 bg-[#0B0B0D] text-white"
+      >
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(255,63,108,0.16),transparent_48%)]" />
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:px-8 lg:py-24">
+          {/* Oversized Kinetic Typography */}
+          <div className="relative z-10 lg:col-span-6">
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
-              className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6B6B6B]"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-neutral-200"
             >
-              Autumn / Winter Lookbook &nbsp;•&nbsp; Edition 04
+              <span className="h-2 w-2 rounded-full bg-[#FF3F6C]" />
+              Myntra Luxe Edit &bull; 2026
             </motion.p>
 
-            <h1 className="font-editorial mt-5 text-[clamp(3.25rem,7vw,5.4rem)] leading-[0.98] tracking-[-0.02em] text-[#141414]">
+            <h1 className="font-display mt-6 text-[clamp(2.8rem,6.5vw,5rem)] font-extrabold leading-[0.98] tracking-[-0.03em] text-white">
               <span className="block overflow-hidden pb-1">
                 <motion.span
-                  initial={{ opacity: 0, y: 40 }}
+                  initial={{ opacity: 0, y: 44 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.7, delay: 0.1, ease: EDITORIAL_EASE }}
+                  transition={{ duration: 0.65, delay: 0.08, ease: EDITORIAL_EASE }}
                   className="block will-change-transform"
                 >
-                  Dress with
+                  CURATED
                 </motion.span>
               </span>
               <span className="block overflow-hidden pb-1">
                 <motion.span
-                  initial={{ opacity: 0, y: 40 }}
+                  initial={{ opacity: 0, y: 44 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.7, delay: 0.24, ease: EDITORIAL_EASE }}
+                  transition={{ duration: 0.65, delay: 0.2, ease: EDITORIAL_EASE }}
+                  className="block text-[#FF3F6C] will-change-transform"
+                >
+                  OUTFITS.
+                </motion.span>
+              </span>
+              <span className="block overflow-hidden pb-1">
+                <motion.span
+                  initial={{ opacity: 0, y: 44 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.65, delay: 0.32, ease: EDITORIAL_EASE }}
                   className="block will-change-transform"
                 >
-                  <em className="italic text-[#E11D48]">certainty.</em>
+                  TRUE FIT.
                 </motion.span>
               </span>
             </h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.36, ease: EDITORIAL_EASE }}
-              className="mt-5 max-w-md text-[15px] leading-relaxed text-[#6B6B6B]"
+              transition={{ duration: 0.6, delay: 0.42, ease: EDITORIAL_EASE }}
+              className="mt-5 max-w-md text-[15px] leading-relaxed text-neutral-400"
             >
-              Build cohesive outfits piece by piece, check how a cut will fit before ordering,
-              and share a look in one link.
+              Build complete three-piece looks with instant 10% bundle savings, check honest size
+              guidance before buying, and share looks in one link.
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.46, ease: EDITORIAL_EASE }}
-              className="mt-8 flex flex-wrap items-center gap-3.5"
+              transition={{ duration: 0.55, delay: 0.52, ease: EDITORIAL_EASE }}
+              className="mt-8 flex flex-wrap gap-3.5"
             >
               <motion.button
                 type="button"
+                whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.96 }}
                 onClick={scrollToCollection}
-                className="bg-[#141414] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#E11D48]"
+                className="rounded-full bg-[#FF3F6C] px-7 py-3.5 text-xs font-extrabold uppercase tracking-[0.12em] text-white shadow-lg shadow-[#FF3F6C]/25 transition-colors hover:bg-[#E62E59]"
               >
                 Explore Collection
               </motion.button>
               <motion.button
                 type="button"
+                whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.96 }}
                 onClick={() => setActiveTab('builder')}
-                className="border border-neutral-300 bg-white px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#141414] transition-colors hover:border-[#141414]"
+                className="rounded-full border border-white/25 bg-white/5 px-7 py-3.5 text-xs font-extrabold uppercase tracking-[0.12em] text-white transition-colors hover:border-white hover:bg-white hover:text-[#0B0B0D]"
               >
                 Build an Outfit
               </motion.button>
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.56, ease: EDITORIAL_EASE }}
-              className="mt-10 flex flex-wrap gap-8 border-t border-neutral-200/80 pt-6 text-xs"
+              transition={{ duration: 0.55, delay: 0.62, ease: EDITORIAL_EASE }}
+              className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-white/10 pt-6"
             >
               <div>
-                <p className="font-editorial text-2xl leading-none text-[#141414]">20</p>
-                <p className="mt-1 text-[#6B6B6B]">Curated pieces</p>
+                <p className="font-display text-2xl font-extrabold text-white">20+</p>
+                <p className="mt-0.5 text-[11px] font-medium text-neutral-400">Curated Styles</p>
               </div>
               <div>
-                <p className="font-editorial text-2xl leading-none text-[#141414]">10%</p>
-                <p className="mt-1 text-[#6B6B6B]">Off complete sets</p>
+                <p className="font-display text-2xl font-extrabold text-[#FF3F6C]">10%</p>
+                <p className="mt-0.5 text-[11px] font-medium text-neutral-400">Bundle Savings</p>
               </div>
               <div>
-                <p className="font-editorial text-2xl leading-none text-[#0F766E]">14 Days</p>
-                <p className="mt-1 text-[#6B6B6B]">Free size exchange</p>
+                <p className="font-display text-2xl font-extrabold text-emerald-400">92%</p>
+                <p className="mt-0.5 text-[11px] font-medium text-neutral-400">Fit Confidence</p>
               </div>
             </motion.div>
           </div>
 
-          {/* Curated Lookbook Collage: Offset Entrance (scale 1.08->1) + Multi-Speed Parallax */}
-          <div className="grid grid-cols-12 items-start gap-3 sm:gap-4 lg:col-span-6">
+          {/* Staggered 3-Photo Lookbook Collage with Scroll Parallax */}
+          <div className="grid grid-cols-12 items-start gap-4 lg:col-span-6">
             <motion.div
               style={{ y: colLeftY }}
-              initial={{ opacity: 0, x: -24, y: 20, scale: 1.08 }}
+              initial={{ opacity: 0, x: -24, y: 20, scale: 1.06 }}
               animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-              transition={{ duration: 0.85, delay: 0.15, ease: EDITORIAL_EASE }}
-              className="col-span-7 overflow-hidden border border-neutral-200/80 bg-white p-1.5 will-change-transform"
+              transition={{ duration: 0.85, delay: 0.16, ease: EDITORIAL_EASE }}
+              className="col-span-7 overflow-hidden rounded-2xl border border-white/15 bg-white/5 p-2 shadow-2xl will-change-transform"
             >
-              <div className="aspect-[3/4] overflow-hidden bg-neutral-100">
+              <div className="aspect-[3/4] overflow-hidden rounded-xl bg-neutral-900">
                 <ProductImage
-                  src={collageMain.image}
-                  alt={collageMain.name}
-                  className="transition-transform duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.06]"
+                  src={heroMain.image}
+                  alt={heroMain.name}
+                  className="transition-transform duration-500 hover:scale-[1.06]"
                 />
               </div>
-              <div className="flex items-center justify-between px-2 py-2.5 text-[11px]">
-                <span className="font-semibold uppercase tracking-[0.08em] text-[#141414]">
-                  {collageMain.brand}
+              <div className="flex items-center justify-between px-2 pt-3 pb-1 text-xs">
+                <span className="font-bold uppercase tracking-wider text-white">
+                  {heroMain.brand}
                 </span>
-                <span className="text-[#6B6B6B]">{formatINR(collageMain.price)}</span>
+                <span className="font-semibold text-[#FF3F6C]">{formatINR(heroMain.price)}</span>
               </div>
             </motion.div>
 
-            <div className="col-span-5 mt-8 space-y-3 sm:mt-12 sm:space-y-4">
+            <div className="col-span-5 mt-8 space-y-4 sm:mt-12">
               <motion.div
                 style={{ y: colRightTopY }}
-                initial={{ opacity: 0, x: 26, y: -16, scale: 1.08 }}
+                initial={{ opacity: 0, x: 24, y: -14, scale: 1.06 }}
                 animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
                 transition={{ duration: 0.85, delay: 0.28, ease: EDITORIAL_EASE }}
-                className="overflow-hidden border border-neutral-200/80 bg-white p-1.5 will-change-transform"
+                className="overflow-hidden rounded-2xl border border-white/15 bg-white/5 p-2 shadow-2xl will-change-transform"
               >
-                <div className="aspect-[3/4] overflow-hidden bg-neutral-100">
+                <div className="aspect-[3/4] overflow-hidden rounded-xl bg-neutral-900">
                   <ProductImage
-                    src={collageSecond.image}
-                    alt={collageSecond.name}
-                    className="transition-transform duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.06]"
+                    src={heroSecond.image}
+                    alt={heroSecond.name}
+                    className="transition-transform duration-500 hover:scale-[1.06]"
                   />
                 </div>
               </motion.div>
 
               <motion.div
                 style={{ y: colRightBotY }}
-                initial={{ opacity: 0, x: 24, y: 26, scale: 1.08 }}
+                initial={{ opacity: 0, x: 22, y: 24, scale: 1.06 }}
                 animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
                 transition={{ duration: 0.85, delay: 0.4, ease: EDITORIAL_EASE }}
-                className="overflow-hidden border border-neutral-200/80 bg-white p-1.5 will-change-transform"
+                className="overflow-hidden rounded-2xl border border-white/15 bg-white/5 p-2 shadow-2xl will-change-transform"
               >
-                <div className="aspect-[4/3] overflow-hidden bg-neutral-100">
+                <div className="aspect-[4/3] overflow-hidden rounded-xl bg-neutral-900">
                   <ProductImage
-                    src={collageThird.image}
-                    alt={collageThird.name}
-                    className="transition-transform duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.06]"
+                    src={heroThird.image}
+                    alt={heroThird.name}
+                    className="transition-transform duration-500 hover:scale-[1.06]"
                   />
                 </div>
               </motion.div>
@@ -270,7 +287,7 @@ export function Catalog() {
         </div>
       </section>
 
-      {/* Collection Section */}
+      {/* CRISP STUDIO IVORY PRODUCT CANVAS */}
       <section
         ref={collectionRef}
         id="collection"
@@ -281,34 +298,34 @@ export function Catalog() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
-          className="flex flex-col justify-between gap-4 border-b border-neutral-200/80 pb-6 md:flex-row md:items-end"
+          className="flex flex-col justify-between gap-4 md:flex-row md:items-end"
         >
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6B6B6B]">
-              The Edit
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#FF3F6C]">
+              The Catalog
             </p>
-            <h2 className="font-editorial mt-1 text-4xl leading-none text-[#141414] sm:text-[44px]">
-              Curated Collection
+            <h2 className="font-display mt-1 text-3xl font-extrabold tracking-tight text-[#0B0B0D] sm:text-4xl">
+              Latest Drops
             </h2>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <div className="relative w-full sm:w-64">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6B6B6B]" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
               <input
                 ref={searchInputRef}
                 type="text"
                 value={catalogSearchQuery}
                 onChange={(e) => setCatalogSearchQuery(e.target.value)}
-                placeholder="Search brand, style, color..."
-                className="w-full border border-neutral-200/80 bg-white py-2 pl-9 pr-8 text-xs text-[#141414] placeholder-[#6B6B6B] outline-none transition-colors focus:border-[#141414]"
+                placeholder="Search brands, styles, colors..."
+                className="w-full rounded-xl border border-neutral-300 bg-white py-2.5 pl-10 pr-9 text-xs font-medium text-[#0B0B0D] placeholder-neutral-400 shadow-sm outline-none transition focus:border-[#0B0B0D]"
               />
               {catalogSearchQuery && (
                 <button
                   type="button"
                   onClick={() => setCatalogSearchQuery('')}
                   aria-label="Clear search"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#6B6B6B] hover:text-[#141414]"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-[#0B0B0D]"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -319,7 +336,7 @@ export function Catalog() {
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
               aria-label="Sort collection"
-              className="border border-neutral-200/80 bg-white px-3 py-2 text-xs font-medium text-[#141414] outline-none transition-colors focus:border-[#141414]"
+              className="rounded-xl border border-neutral-300 bg-white px-3.5 py-2.5 text-xs font-bold text-[#0B0B0D] shadow-sm outline-none focus:border-[#0B0B0D]"
             >
               <option value="featured">Featured</option>
               <option value="price-asc">Price: Low to High</option>
@@ -329,124 +346,128 @@ export function Catalog() {
           </div>
         </motion.div>
 
-        {/* Clean Single-Surface Filter Bar */}
-        <div className="flex flex-col gap-5 border-b border-neutral-200/80 py-5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto">
-            {CATEGORIES.map((category) => (
-              <motion.button
-                key={category}
-                type="button"
-                whileTap={{ scale: 0.96 }}
-                onClick={() => setSelectedCategory(category)}
-                className={cn(
-                  'shrink-0 px-3.5 py-1.5 text-xs font-medium transition-colors',
-                  selectedCategory === category
-                    ? 'bg-[#141414] text-white'
-                    : 'border border-neutral-200/80 bg-white text-[#6B6B6B] hover:border-[#141414] hover:text-[#141414]'
-                )}
-              >
-                {category}
-              </motion.button>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-4">
-            <div className="no-scrollbar flex items-center gap-1 overflow-x-auto">
-              {OCCASIONS.map((occ) => (
+        {/* Crisp White Filter Panel on Ivory Canvas */}
+        <div className="mt-6 rounded-2xl border border-neutral-200 bg-white p-4 shadow-sm sm:p-5">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-0.5">
+              {CATEGORIES.map((category) => (
                 <motion.button
-                  key={occ}
+                  key={category}
                   type="button"
-                  whileTap={{ scale: 0.96 }}
-                  onClick={() => setSelectedOccasion(occ)}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={() => setSelectedCategory(category)}
                   className={cn(
-                    'shrink-0 rounded-full px-3 py-1 text-[11px] font-medium transition-colors',
-                    selectedOccasion === occ
-                      ? 'bg-[#E11D48] text-white'
-                      : 'text-[#6B6B6B] hover:bg-neutral-200/60 hover:text-[#141414]'
+                    'shrink-0 rounded-full px-4 py-1.5 text-xs font-bold transition-colors',
+                    selectedCategory === category
+                      ? 'bg-[#0B0B0D] text-white'
+                      : 'border border-neutral-200 bg-[#F7F5F2] text-neutral-700 hover:border-[#0B0B0D] hover:text-[#0B0B0D]'
                   )}
                 >
-                  {occ}
+                  {category}
                 </motion.button>
               ))}
             </div>
 
-            <div className="flex items-center gap-1 border-l border-neutral-200 pl-4">
-              {SIZES.map((sz) => (
+            <div className="flex flex-wrap items-center gap-4">
+              <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto">
+                {OCCASIONS.map((occ) => (
+                  <motion.button
+                    key={occ}
+                    type="button"
+                    whileTap={{ scale: 0.95 }}
+                    onClick={() => setSelectedOccasion(occ)}
+                    className={cn(
+                      'shrink-0 rounded-full px-3 py-1 text-[11px] font-bold transition-colors',
+                      selectedOccasion === occ
+                        ? 'bg-[#FF3F6C] text-white'
+                        : 'bg-[#F7F5F2] text-neutral-600 hover:bg-neutral-200 hover:text-[#0B0B0D]'
+                    )}
+                  >
+                    {occ}
+                  </motion.button>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-1 border-l border-neutral-200 pl-4">
+                {SIZES.map((sz) => (
+                  <motion.button
+                    key={sz}
+                    type="button"
+                    whileTap={{ scale: 0.95 }}
+                    onClick={() => setSelectedSize(sz)}
+                    className={cn(
+                      'h-7 min-w-7 rounded-lg px-1.5 text-[11px] font-bold transition-colors',
+                      selectedSize === sz
+                        ? 'bg-[#0B0B0D] text-white'
+                        : 'border border-neutral-200 bg-white text-neutral-700 hover:border-[#0B0B0D]'
+                    )}
+                  >
+                    {sz}
+                  </motion.button>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-2.5 border-l border-neutral-200 pl-4">
+                <span className="whitespace-nowrap text-[11px] font-bold tabular-nums text-[#0B0B0D]">
+                  Max {formatINR(maxBudget)}
+                </span>
+                <input
+                  type="range"
+                  min={500}
+                  max={3000}
+                  step={100}
+                  value={maxBudget}
+                  onChange={(e) => setMaxBudget(Number(e.target.value))}
+                  aria-label="Maximum budget"
+                  className="h-1.5 w-24 cursor-pointer appearance-none rounded-full bg-neutral-200 accent-[#FF3F6C]"
+                />
+              </div>
+
+              {hasActiveFilters && (
                 <motion.button
-                  key={sz}
                   type="button"
-                  whileTap={{ scale: 0.96 }}
-                  onClick={() => setSelectedSize(sz)}
-                  className={cn(
-                    'h-7 min-w-7 px-1.5 text-[11px] font-medium transition-colors',
-                    selectedSize === sz
-                      ? 'border border-[#141414] bg-[#141414] text-white'
-                      : 'border border-neutral-200/80 bg-white text-[#6B6B6B] hover:border-[#141414]'
-                  )}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={resetFilters}
+                  className="inline-flex items-center gap-1 rounded-full bg-[#FF3F6C]/10 px-3 py-1 text-[11px] font-bold text-[#FF3F6C] hover:bg-[#FF3F6C] hover:text-white"
                 >
-                  {sz}
+                  <RotateCcw className="h-3 w-3" />
+                  Reset
                 </motion.button>
-              ))}
+              )}
             </div>
-
-            <div className="flex items-center gap-2.5 border-l border-neutral-200 pl-4">
-              <span className="whitespace-nowrap text-[11px] font-medium tabular-nums text-[#6B6B6B]">
-                Max {formatINR(maxBudget)}
-              </span>
-              <input
-                type="range"
-                min={500}
-                max={3000}
-                step={100}
-                value={maxBudget}
-                onChange={(e) => setMaxBudget(Number(e.target.value))}
-                aria-label="Maximum budget"
-                className="h-1 w-24 cursor-pointer appearance-none bg-neutral-300 accent-[#141414]"
-              />
-            </div>
-
-            {hasActiveFilters && (
-              <motion.button
-                type="button"
-                whileTap={{ scale: 0.96 }}
-                onClick={resetFilters}
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#E11D48] hover:underline"
-              >
-                <RotateCcw className="h-3 w-3" />
-                Reset
-              </motion.button>
-            )}
           </div>
         </div>
 
-        <div className="mt-5 flex items-center justify-between text-xs text-[#6B6B6B]">
+        <div className="mt-6 flex items-center justify-between text-xs font-semibold text-neutral-600">
           <span>
-            Showing <strong className="font-semibold text-[#141414]">{filteredProducts.length}</strong>{' '}
-            of {PRODUCTS.length} pieces
+            Showing <strong className="text-[#0B0B0D]">{filteredProducts.length}</strong> of{' '}
+            {PRODUCTS.length} items
           </span>
           {recommendedSize && (
-            <span className="text-[#0F766E]">
-              Quick-add size set to <strong>{recommendedSize}</strong>
+            <span className="rounded-full bg-[#059669]/10 px-3 py-1 text-[11px] font-bold text-[#059669]">
+              Default Size: {recommendedSize}
             </span>
           )}
         </div>
 
-        {/* Product Grid with layout + AnimatePresence + Staggered whileInView Reveals */}
+        {/* High-Contrast White Cards on Studio Ivory Canvas */}
         {filteredProducts.length === 0 ? (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mt-8 border border-neutral-200/80 bg-white px-6 py-24 text-center"
+            className="mt-6 rounded-2xl border border-neutral-200 bg-white px-6 py-24 text-center shadow-sm"
           >
-            <h3 className="font-editorial text-3xl text-[#141414]">No matching pieces found</h3>
-            <p className="mt-2 text-sm text-[#6B6B6B]">
-              Adjust your budget range or clear a filter to see the full collection.
+            <h3 className="font-display text-2xl font-extrabold text-[#0B0B0D]">
+              No matching pieces
+            </h3>
+            <p className="mt-2 text-sm text-neutral-500">
+              Try raising your budget range or clearing a filter.
             </p>
             <motion.button
               type="button"
               whileTap={{ scale: 0.96 }}
               onClick={resetFilters}
-              className="mt-6 bg-[#141414] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#E11D48]"
+              className="mt-6 rounded-full bg-[#FF3F6C] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#E62E59]"
             >
               Reset Filters
             </motion.button>
@@ -454,12 +475,13 @@ export function Catalog() {
         ) : (
           <motion.div
             layout
-            className="mt-6 grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+            className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
           >
             <AnimatePresence mode="popLayout">
               {filteredProducts.map((product, index) => {
                 const inOutfit = isInOutfit(product);
                 const defaultSize = getDefaultSize(product);
+                const discount = getDiscountPercent(product.price, product.mrp);
 
                 return (
                   <motion.article
@@ -467,84 +489,95 @@ export function Catalog() {
                     layout
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.2 } }}
-                    viewport={{ once: true, amount: 0.15 }}
+                    exit={{ opacity: 0, scale: 0.92, transition: { duration: 0.2 } }}
+                    viewport={{ once: true, amount: 0.12 }}
                     transition={{
                       layout: { duration: 0.35, ease: EDITORIAL_EASE },
-                      opacity: { duration: 0.5, delay: (index % 4) * 0.065, ease: EDITORIAL_EASE },
-                      y: { duration: 0.55, delay: (index % 4) * 0.065, ease: EDITORIAL_EASE },
+                      opacity: { duration: 0.48, delay: (index % 4) * 0.06, ease: EDITORIAL_EASE },
+                      y: { duration: 0.52, delay: (index % 4) * 0.06, ease: EDITORIAL_EASE },
                     }}
-                    whileHover={{ y: -6, transition: { duration: 0.28, ease: EDITORIAL_EASE } }}
-                    className="group flex flex-col will-change-transform"
+                    whileHover={{ y: -8, transition: { duration: 0.28, ease: EDITORIAL_EASE } }}
+                    className="group flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition-shadow duration-300 hover:border-neutral-300 hover:shadow-xl will-change-transform"
                   >
-                    {/* Tall 3:4 Portrait Lookbook Frame */}
-                    <div className="relative aspect-[3/4] w-full overflow-hidden border border-neutral-200/80 bg-white transition-shadow duration-300 group-hover:shadow-[0_14px_32px_rgba(20,20,20,0.08)]">
+                    {/* Tall 3:4 Portrait Photo */}
+                    <div className="relative aspect-[3/4] w-full overflow-hidden bg-neutral-100">
                       <ProductImage
                         src={product.image}
                         alt={`${product.brand} ${product.name}`}
-                        className="transition-transform duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
+                        className="transition-transform duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]"
                       />
 
                       <div className="absolute left-3 top-3 flex items-center gap-1.5">
-                        <span className="rounded-full bg-[#FAF9F7]/92 px-2.5 py-0.5 text-[10px] font-medium tracking-[0.06em] text-[#141414] backdrop-blur-sm">
+                        <span className="rounded-full bg-[#0B0B0D]/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
                           {product.occasion}
                         </span>
                         {inOutfit && (
-                          <span className="inline-flex items-center gap-0.5 rounded-full bg-[#141414] px-2 py-0.5 text-[10px] font-medium text-white">
-                            <Check className="h-2.5 w-2.5" />
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#059669] px-2.5 py-1 text-[10px] font-bold text-white shadow">
+                            <Check className="h-3 w-3" />
                             In Look
                           </span>
                         )}
                       </div>
 
-                      {/* Quick Action Bar sliding up cleanly */}
-                      <div
-                        className="absolute inset-x-0 bottom-0 grid grid-cols-3 border-t border-neutral-200/80 bg-white/95 backdrop-blur-sm transition-transform duration-300 md:translate-y-full md:group-hover:translate-y-0"
-                        style={{
-                          transitionTimingFunction: `cubic-bezier(${EDITORIAL_EASE.join(',')})`,
-                        }}
-                      >
+                      <div className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2 py-0.5 text-[11px] font-bold text-[#0B0B0D] shadow-sm">
+                        <span>{product.rating.toFixed(1)}</span>
+                        <Star className="h-3 w-3 fill-[#059669] text-[#059669]" />
+                      </div>
+
+                      {/* Dark Glass Quick-Action Bar Sliding Up */}
+                      <div className="absolute inset-x-2.5 bottom-2.5 grid grid-cols-3 gap-1 rounded-xl border border-white/15 bg-[#0B0B0D]/85 p-1.5 text-white backdrop-blur-md transition-all duration-300 md:translate-y-4 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100">
                         <motion.button
                           type="button"
-                          whileTap={{ scale: 0.96 }}
+                          whileTap={{ scale: 0.94 }}
                           onClick={() => selectForOutfit(product)}
                           className={cn(
-                            'border-r border-neutral-200/80 py-2.5 text-[10px] font-semibold uppercase tracking-[0.08em] transition-colors hover:bg-[#FAF9F7]',
-                            inOutfit ? 'text-[#0F766E]' : 'text-[#141414]'
+                            'rounded-lg py-2 text-[10px] font-bold uppercase tracking-wide transition-colors',
+                            inOutfit
+                              ? 'bg-[#059669] text-white'
+                              : 'bg-white/10 text-white hover:bg-white hover:text-[#0B0B0D]'
                           )}
                         >
                           {inOutfit ? 'Added' : '+ Outfit'}
                         </motion.button>
                         <motion.button
                           type="button"
-                          whileTap={{ scale: 0.96 }}
+                          whileTap={{ scale: 0.94 }}
                           onClick={() => openFitModal(product)}
-                          className="border-r border-neutral-200/80 py-2.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#141414] transition-colors hover:bg-[#FAF9F7]"
+                          className="rounded-lg bg-white/10 py-2 text-[10px] font-bold uppercase tracking-wide text-white transition-colors hover:bg-white hover:text-[#0B0B0D]"
                         >
-                          Size Guide
+                          Check Fit
                         </motion.button>
                         <motion.button
                           type="button"
-                          whileTap={{ scale: 0.96 }}
+                          whileTap={{ scale: 0.94 }}
                           onClick={() => addToCart(product, defaultSize)}
-                          className="py-2.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#E11D48] transition-colors hover:bg-[#E11D48] hover:text-white"
+                          className="rounded-lg bg-[#FF3F6C] py-2 text-[10px] font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#E62E59]"
                         >
                           Add to Bag
                         </motion.button>
                       </div>
                     </div>
 
-                    <div className="pt-3.5">
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6B6B6B]">
+                    {/* Crisp Card Body */}
+                    <div className="flex flex-1 flex-col p-4">
+                      <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-neutral-500">
                         {product.brand}
                       </p>
-                      <div className="mt-1 flex items-baseline justify-between gap-3">
-                        <h3 className="truncate text-[13.5px] font-medium text-[#141414]">
-                          {product.name}
-                        </h3>
-                        <span className="shrink-0 text-[13.5px] font-semibold tabular-nums text-[#141414]">
+                      <h3 className="mt-1 truncate text-sm font-bold text-[#0B0B0D]">
+                        {product.name}
+                      </h3>
+                      <div className="mt-2 flex items-baseline gap-2 tabular-nums">
+                        <span className="text-base font-extrabold text-[#0B0B0D]">
                           {formatINR(product.price)}
                         </span>
+                        <span className="text-xs text-neutral-400 line-through">
+                          {formatINR(product.mrp)}
+                        </span>
+                        {discount > 0 && (
+                          <span className="text-xs font-bold text-[#FF3F6C]">
+                            {discount}% OFF
+                          </span>
+                        )}
                       </div>
                     </div>
                   </motion.article>

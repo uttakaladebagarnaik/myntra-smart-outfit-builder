@@ -9,9 +9,9 @@ import { ProductImage } from './ProductImage';
 import { EDITORIAL_EASE } from '../utils/motion';
 
 const REASON_BAR_COLOR: Record<FeedbackReason, string> = {
-  'Perfect Fit': 'bg-[#0F766E]',
-  'Too Tight': 'bg-[#E11D48]',
-  'Too Loose': 'bg-[#141414]',
+  'Perfect Fit': 'bg-[#059669]',
+  'Too Tight': 'bg-[#FF3F6C]',
+  'Too Loose': 'bg-[#0B0B0D]',
   'Color Mismatch': 'bg-neutral-500',
   "Style Didn't Match": 'bg-neutral-300',
 };
@@ -89,128 +89,114 @@ export function StoreInsights() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 pb-24 pt-10 sm:px-6 lg:px-8">
-      <div className="flex flex-col justify-between gap-2 border-b border-neutral-200/80 pb-6 sm:flex-row sm:items-end">
+      <div className="flex flex-col justify-between gap-2 border-b border-neutral-200 pb-6 sm:flex-row sm:items-end">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6B6B6B]">
-            Overview
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#FF3F6C]">
+            Analytics
           </p>
-          <h1 className="font-editorial mt-1 text-4xl leading-none text-[#141414] sm:text-5xl">
+          <h1 className="font-display mt-1 text-3xl font-extrabold tracking-tight text-[#0B0B0D] sm:text-4xl">
             Store Insights
           </h1>
-          <p className="mt-2 text-sm text-[#6B6B6B]">
-            Orders, saved looks, and post-order sizing reports updated in real time.
+          <p className="mt-1.5 text-sm text-neutral-600">
+            Live orders, saved outfits, and post-order fit feedback.
           </p>
         </div>
-        <p className="text-xs font-medium text-[#6B6B6B]">
-          {feedbackList.length} feedback submissions tracked
-        </p>
+        <span className="rounded-full bg-[#059669]/10 px-3.5 py-1.5 text-xs font-bold text-[#059669]">
+          {feedbackList.length} feedback entries synced
+        </span>
       </div>
 
-      {/* Executive Bento Grid */}
+      {/* High-Contrast Bento Grid */}
       <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-12">
-        {/* KPI 1 */}
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5, delay: 0, ease: EDITORIAL_EASE }}
-          className="border border-neutral-200/80 bg-white p-6 lg:col-span-3"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0, ease: EDITORIAL_EASE }}
+          className="rounded-2xl bg-[#0B0B0D] p-6 text-white shadow-lg lg:col-span-3"
         >
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6B6B6B]">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">
             Total Orders
           </p>
-          <p className="font-editorial mt-3 text-5xl leading-none text-[#141414]">
-            {metrics.totalOrders}
-          </p>
-          <p className="mt-2 text-xs text-[#6B6B6B]">
-            {formatINR(metrics.totalRevenue)} order value
+          <p className="font-display mt-3 text-4xl font-extrabold">{metrics.totalOrders}</p>
+          <p className="mt-1.5 text-xs text-neutral-400">
+            {formatINR(metrics.totalRevenue)} total GMV
           </p>
         </motion.div>
 
-        {/* KPI 2 */}
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5, delay: 0.08, ease: EDITORIAL_EASE }}
-          className="border border-neutral-200/80 bg-white p-6 lg:col-span-3"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.07, ease: EDITORIAL_EASE }}
+          className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm lg:col-span-3"
         >
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6B6B6B]">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">
             Avg Fit Confidence
           </p>
-          <p className="font-editorial mt-3 text-5xl leading-none text-[#0F766E]">
+          <p className="font-display mt-3 text-4xl font-extrabold text-[#059669]">
             {metrics.avgConfidence}%
           </p>
-          <p className="mt-2 text-xs text-[#6B6B6B]">Across placed orders</p>
+          <p className="mt-1.5 text-xs text-neutral-500">Across placed orders</p>
         </motion.div>
 
-        {/* KPI 3 */}
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5, delay: 0.16, ease: EDITORIAL_EASE }}
-          className="border border-neutral-200/80 bg-white p-6 lg:col-span-3"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.14, ease: EDITORIAL_EASE }}
+          className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm lg:col-span-3"
         >
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6B6B6B]">
-            Saved Looks
+          <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">
+            Saved Outfits
           </p>
-          <p className="font-editorial mt-3 text-5xl leading-none text-[#141414]">
+          <p className="font-display mt-3 text-4xl font-extrabold text-[#0B0B0D]">
             {savedOutfits.length}
           </p>
-          <p className="mt-2 text-xs text-[#6B6B6B]">
+          <p className="mt-1.5 text-xs text-neutral-500">
             {savedOutfits.reduce((s, o) => s + o.saves, 0)} saves total
           </p>
         </motion.div>
 
-        {/* KPI 4 */}
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5, delay: 0.24, ease: EDITORIAL_EASE }}
-          className="border border-neutral-200/80 bg-white p-6 lg:col-span-3"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.21, ease: EDITORIAL_EASE }}
+          className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm lg:col-span-3"
         >
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6B6B6B]">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">
             Perfect Fit Rate
           </p>
-          <p className="font-editorial mt-3 text-5xl leading-none text-[#141414]">
+          <p className="font-display mt-3 text-4xl font-extrabold text-[#FF3F6C]">
             {metrics.perfectFitRate}%
           </p>
-          <p className="mt-2 text-xs text-[#6B6B6B]">From post-order surveys</p>
+          <p className="mt-1.5 text-xs text-neutral-500">From customer surveys</p>
         </motion.div>
 
-        {/* Bento: Top Sizing Issues Horizontal Bars */}
-        <section className="border border-neutral-200/80 bg-white p-6 sm:p-7 lg:col-span-7">
+        {/* Animated Sizing Breakdown Bars */}
+        <section className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm lg:col-span-7">
           <div className="flex items-baseline justify-between border-b border-neutral-100 pb-4">
             <div>
-              <h2 className="text-sm font-semibold text-[#141414]">Top Sizing Issues</h2>
-              <p className="mt-0.5 text-xs text-[#6B6B6B]">
-                Live distribution of post-order fit and return reasons
+              <h2 className="text-sm font-extrabold text-[#0B0B0D]">Top Sizing Issues</h2>
+              <p className="mt-0.5 text-xs text-neutral-500">
+                Breakdown of customer fit and return reasons
               </p>
             </div>
-            <span className="text-xs font-medium tabular-nums text-[#6B6B6B]">
-              n = {feedbackList.length}
-            </span>
+            <span className="text-xs font-bold text-neutral-400">n = {feedbackList.length}</span>
           </div>
 
           <div className="mt-6 space-y-5">
             {reasonCounts.map((item, idx) => (
               <div key={item.reason}>
                 <div className="mb-1.5 flex items-baseline justify-between text-xs">
-                  <span className="font-medium text-[#141414]">{item.reason}</span>
-                  <span className="tabular-nums text-[#6B6B6B]">
-                    <strong className="font-semibold text-[#141414]">{item.count}</strong> (
-                    {item.percent}%)
+                  <span className="font-bold text-[#0B0B0D]">{item.reason}</span>
+                  <span className="tabular-nums text-neutral-500">
+                    <strong className="text-[#0B0B0D]">{item.count}</strong> ({item.percent}%)
                   </span>
                 </div>
-                <div className="h-2 w-full overflow-hidden bg-[#F3F1ED]">
+                <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#F7F5F2]">
                   <motion.div
                     initial={{ width: '0%' }}
-                    whileInView={{ width: `${Math.max(item.percent, item.count > 0 ? 3 : 0)}%` }}
-                    viewport={{ once: true, amount: 0.15 }}
-                    transition={{ duration: 0.75, delay: idx * 0.09, ease: EDITORIAL_EASE }}
-                    className={`h-full ${REASON_BAR_COLOR[item.reason]}`}
+                    animate={{ width: `${Math.max(item.percent, item.count > 0 ? 4 : 0)}%` }}
+                    transition={{ duration: 0.8, delay: 0.12 + idx * 0.08, ease: EDITORIAL_EASE }}
+                    className={`h-full rounded-full ${REASON_BAR_COLOR[item.reason]}`}
                   />
                 </div>
               </div>
@@ -218,13 +204,11 @@ export function StoreInsights() {
           </div>
         </section>
 
-        {/* Bento: Occasion Demand */}
-        <section className="border border-neutral-200/80 bg-white p-6 sm:p-7 lg:col-span-5">
+        {/* Occasion Demand */}
+        <section className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm lg:col-span-5">
           <div className="border-b border-neutral-100 pb-4">
-            <h2 className="text-sm font-semibold text-[#141414]">Demand by Occasion</h2>
-            <p className="mt-0.5 text-xs text-[#6B6B6B]">
-              Combined index of saved looks and orders
-            </p>
+            <h2 className="text-sm font-extrabold text-[#0B0B0D]">Demand by Occasion</h2>
+            <p className="mt-0.5 text-xs text-neutral-500">Weighted by saves and orders</p>
           </div>
 
           <div className="mt-7 flex h-44 items-end justify-between gap-4 px-1">
@@ -233,31 +217,28 @@ export function StoreInsights() {
                 key={stat.occasion}
                 className="flex h-full flex-1 flex-col items-center justify-end gap-2"
               >
-                <span className="text-xs font-semibold tabular-nums text-[#141414]">
+                <span className="text-xs font-extrabold tabular-nums text-[#0B0B0D]">
                   {stat.score}
                 </span>
-                <div className="flex h-32 w-full max-w-12 items-end bg-[#F3F1ED]">
+                <div className="flex h-32 w-full max-w-14 items-end overflow-hidden rounded-t-xl bg-[#F7F5F2]">
                   <motion.div
                     initial={{ height: '0%' }}
-                    whileInView={{ height: `${Math.max(stat.percent, 10)}%` }}
-                    viewport={{ once: true, amount: 0.15 }}
-                    transition={{ duration: 0.75, delay: idx * 0.1, ease: EDITORIAL_EASE }}
-                    className={`w-full ${idx === 0 ? 'bg-[#E11D48]' : 'bg-[#141414]'}`}
+                    animate={{ height: `${Math.max(stat.percent, 12)}%` }}
+                    transition={{ duration: 0.8, delay: 0.15 + idx * 0.09, ease: EDITORIAL_EASE }}
+                    className={`w-full rounded-t-xl ${idx === 0 ? 'bg-[#FF3F6C]' : 'bg-[#0B0B0D]'}`}
                   />
                 </div>
-                <span className="text-[11px] font-medium text-[#6B6B6B]">{stat.occasion}</span>
+                <span className="text-[11px] font-bold text-neutral-600">{stat.occasion}</span>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Bento: Visual Leaderboard of Most-Saved Outfits */}
-        <section className="border border-neutral-200/80 bg-white p-6 sm:p-7 lg:col-span-7">
+        {/* Most-Saved Outfits Leaderboard */}
+        <section className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm lg:col-span-7">
           <div className="border-b border-neutral-100 pb-4">
-            <h2 className="text-sm font-semibold text-[#141414]">Most-Saved Outfits</h2>
-            <p className="mt-0.5 text-xs text-[#6B6B6B]">
-              Highest-performing lookbook combinations
-            </p>
+            <h2 className="text-sm font-extrabold text-[#0B0B0D]">Most-Saved Outfits</h2>
+            <p className="mt-0.5 text-xs text-neutral-500">Top combinations ranked by saves</p>
           </div>
 
           <div className="mt-2 divide-y divide-neutral-100">
@@ -270,32 +251,36 @@ export function StoreInsights() {
 
               return (
                 <div key={outfit.id} className="flex items-center gap-4 py-3.5">
-                  <span className="font-editorial w-6 shrink-0 text-xl text-[#6B6B6B]">
+                  <span className="font-display flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F7F5F2] text-xs font-extrabold text-[#0B0B0D]">
                     {idx + 1}
                   </span>
 
-                  <div className="flex shrink-0 gap-1">
+                  <div className="flex shrink-0 -space-x-2">
                     {items.map((p) => (
-                      <div key={p.id} className="h-14 w-10 overflow-hidden bg-neutral-100">
+                      <div
+                        key={p.id}
+                        className="h-12 w-9 overflow-hidden rounded-lg border-2 border-white bg-neutral-100 shadow-sm"
+                      >
                         <ProductImage src={p.image} alt={p.name} />
                       </div>
                     ))}
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold text-[#141414]">{outfit.name}</p>
-                    <p className="text-xs text-[#6B6B6B]">
-                      {outfit.occasion} · {formatINR(outfit.discountedPrice)} bundle
+                    <p className="truncate text-sm font-bold text-[#0B0B0D]">{outfit.name}</p>
+                    <p className="text-xs text-neutral-500">
+                      {outfit.occasion} &bull; {formatINR(outfit.discountedPrice)} bundle
                     </p>
                   </div>
 
                   <div className="flex shrink-0 items-center gap-3">
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold tabular-nums text-[#141414]">
-                      <Heart className="h-3.5 w-3.5 text-[#E11D48]" />
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#FF3F6C]/10 px-2.5 py-1 text-xs font-bold text-[#FF3F6C]">
+                      <Heart className="h-3 w-3 fill-current" />
                       {outfit.saves}
                     </span>
-                    <button
+                    <motion.button
                       type="button"
+                      whileTap={{ scale: 0.95 }}
                       onClick={() =>
                         loadOutfitIds({
                           top: outfit.topId,
@@ -303,10 +288,10 @@ export function StoreInsights() {
                           footwearOrAccessory: outfit.footwearOrAccessoryId,
                         })
                       }
-                      className="hidden border border-neutral-200/80 px-3 py-1.5 text-[11px] font-semibold text-[#141414] transition-colors hover:border-[#141414] sm:inline-block"
+                      className="hidden rounded-lg bg-[#0B0B0D] px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-[#FF3F6C] sm:inline-block"
                     >
                       Open
-                    </button>
+                    </motion.button>
                   </div>
                 </div>
               );
@@ -314,11 +299,11 @@ export function StoreInsights() {
           </div>
         </section>
 
-        {/* Bento: Recent Fit Notes */}
-        <section className="border border-neutral-200/80 bg-white p-6 sm:p-7 lg:col-span-5">
+        {/* Recent Feedback */}
+        <section className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm lg:col-span-5">
           <div className="border-b border-neutral-100 pb-4">
-            <h2 className="text-sm font-semibold text-[#141414]">Recent Feedback</h2>
-            <p className="mt-0.5 text-xs text-[#6B6B6B]">Latest customer sizing notes</p>
+            <h2 className="text-sm font-extrabold text-[#0B0B0D]">Recent Feedback</h2>
+            <p className="mt-0.5 text-xs text-neutral-500">Latest customer fit notes</p>
           </div>
 
           <div className="mt-2 max-h-96 divide-y divide-neutral-100 overflow-y-auto pr-1">
@@ -326,22 +311,22 @@ export function StoreInsights() {
               <div key={fb.id} className="py-3.5">
                 <div className="flex items-center justify-between gap-2">
                   <span
-                    className={`text-xs font-semibold ${
+                    className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
                       fb.reason === 'Perfect Fit'
-                        ? 'text-[#0F766E]'
+                        ? 'bg-[#059669]/10 text-[#059669]'
                         : fb.reason === 'Too Tight'
-                          ? 'text-[#E11D48]'
-                          : 'text-[#141414]'
+                          ? 'bg-[#FF3F6C]/10 text-[#FF3F6C]'
+                          : 'bg-[#F7F5F2] text-[#0B0B0D]'
                     }`}
                   >
                     {fb.reason}
                   </span>
-                  <span className="text-[11px] text-[#6B6B6B]">
-                    Size {fb.sizePurchased} · {formatShortDate(fb.submittedAt)}
+                  <span className="text-[11px] text-neutral-500">
+                    Size {fb.sizePurchased} &bull; {formatShortDate(fb.submittedAt)}
                   </span>
                 </div>
                 {fb.comment && (
-                  <p className="mt-1 text-xs leading-relaxed text-[#6B6B6B]">{fb.comment}</p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-neutral-600">{fb.comment}</p>
                 )}
                 <p className="mt-1 font-mono text-[10px] text-neutral-400">{fb.orderId}</p>
               </div>
