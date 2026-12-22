@@ -122,7 +122,7 @@ function SizeAdvisorContent({ product, isModal = false, onClose }: SizeAdvisorCo
                   })
                 }
                 aria-label="Height in centimeters"
-                className="font-display w-16 rounded-lg border border-neutral-200 bg-[#F7F5F2] px-2 py-1 text-center text-lg font-extrabold text-[#0B0B0D] outline-none focus:border-[#FF3F6C]"
+                className="w-24 min-w-[88px] shrink-0 rounded-lg border border-neutral-200 bg-[#F7F5F2] px-3 py-1.5 text-center font-sans text-base font-semibold tabular-nums text-[#0B0B0D] outline-none focus:border-[#FF3F6C] [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
               />
               <span className="text-xs font-semibold text-neutral-500">cm</span>
             </div>
@@ -164,7 +164,7 @@ function SizeAdvisorContent({ product, isModal = false, onClose }: SizeAdvisorCo
                   })
                 }
                 aria-label="Weight in kilograms"
-                className="font-display w-16 rounded-lg border border-neutral-200 bg-[#F7F5F2] px-2 py-1 text-center text-lg font-extrabold text-[#0B0B0D] outline-none focus:border-[#FF3F6C]"
+                className="w-24 min-w-[88px] shrink-0 rounded-lg border border-neutral-200 bg-[#F7F5F2] px-3 py-1.5 text-center font-sans text-base font-semibold tabular-nums text-[#0B0B0D] outline-none focus:border-[#FF3F6C] [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
               />
               <span className="text-xs font-semibold text-neutral-500">kg</span>
             </div>

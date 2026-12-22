@@ -81,7 +81,7 @@ export function StylistChat() {
         transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
         onClick={() => setOpen(true)}
         aria-label="Open Style Help"
-        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-[#0B0B0D] px-5 py-3 text-xs font-bold tracking-[0.04em] text-white shadow-[0_12px_28px_rgba(11,11,13,0.28)] transition-colors hover:border-[#FF3F6C]/60"
+        className="fixed bottom-6 right-6 z-50 inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full border border-white/20 bg-[#0B0B0D] px-5 py-3 text-xs font-bold tracking-[0.04em] text-white shadow-[0_12px_28px_rgba(11,11,13,0.28)] transition-colors hover:border-[#FF3F6C]/60"
       >
         <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#FF3F6C]/15 text-[#FF3F6C]">
           <Sparkles className="h-3 w-3" />
