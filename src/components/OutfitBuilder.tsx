@@ -16,7 +16,8 @@ import { useStore } from '../context/StoreContext';
 import type { Occasion, Product, SavedOutfit } from '../types';
 import { cn, formatINR, formatShortDate } from '../utils/format';
 import { ProductImage } from './ProductImage';
-import { EDITORIAL_EASE, FADE_TRANSITION, SETTLE_TRANSITION } from '../utils/motion';
+import { AnimatedPrice } from './AnimatedPrice';
+import { EDITORIAL_EASE, FADE_TRANSITION } from '../utils/motion';
 
 type ActivePickerSlot = 'top' | 'bottom' | 'footwearOrAccessory';
 
@@ -225,7 +226,13 @@ export function OutfitBuilder() {
       {/* Split-Screen Studio Layout */}
       <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
         {/* LEFT SIDE: Styled Flat-Lay Outfit Board & Bundle Summary */}
-        <section className="lg:col-span-7">
+        <motion.section
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
+          className="lg:col-span-7"
+        >
           <div className="border border-neutral-200/80 bg-[#F3F1ED] p-5 sm:p-7">
             <div className="mb-5 flex items-center justify-between">
               <div>
@@ -284,11 +291,11 @@ export function OutfitBuilder() {
                       {product ? (
                         <motion.div
                           key={product.id}
-                          initial={{ opacity: 0, y: 5 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -4 }}
-                          transition={SETTLE_TRANSITION}
-                          className="flex flex-1 flex-col"
+                          initial={{ opacity: 0, scale: 0.92, y: 16 }}
+                          animate={{ opacity: 1, scale: 1, y: 0 }}
+                          exit={{ opacity: 0, scale: 0.94, y: -12 }}
+                          transition={{ duration: 0.36, ease: EDITORIAL_EASE }}
+                          className="flex flex-1 flex-col will-change-transform"
                         >
                           <div className="aspect-[3/4] w-full overflow-hidden bg-neutral-100">
                             <ProductImage src={product.image} alt={product.name} />
@@ -337,25 +344,27 @@ export function OutfitBuilder() {
                   </div>
                   <div className="flex justify-between text-[#141414]">
                     <span>Subtotal</span>
-                    <span>{formatINR(subtotal)}</span>
+                    <AnimatedPrice value={subtotal} />
                   </div>
                   <div className="flex justify-between font-medium text-[#0F766E]">
                     <span>10% Bundle Savings{!bundleEligible && ' (select 2+)'}</span>
-                    <span>−{formatINR(bundleDiscount)}</span>
+                    <AnimatedPrice value={bundleDiscount} prefix="−" />
                   </div>
                   <div className="flex items-baseline justify-between border-t border-neutral-200 pt-2">
                     <span className="text-xs font-semibold uppercase tracking-[0.08em] text-[#141414]">
                       Look Total
                     </span>
-                    <span className="font-editorial text-3xl leading-none text-[#141414]">
-                      {formatINR(finalPrice)}
-                    </span>
+                    <AnimatedPrice
+                      value={finalPrice}
+                      className="font-editorial text-3xl leading-none text-[#141414]"
+                    />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <button
+                  <motion.button
                     type="button"
+                    whileTap={{ scale: 0.96 }}
                     disabled={selectedItems.length === 0}
                     onClick={() => {
                       addBundleToCart(selectedItems, recommendedSize ?? undefined);
@@ -364,11 +373,12 @@ export function OutfitBuilder() {
                     className="w-full bg-[#E11D48] py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#BE123C] disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     Add Complete Look to Bag
-                  </button>
+                  </motion.button>
 
                   <div className="grid grid-cols-2 gap-2">
-                    <button
+                    <motion.button
                       type="button"
+                      whileTap={{ scale: 0.96 }}
                       onClick={() => handleCopyShareLink()}
                       className="inline-flex items-center justify-center gap-1.5 border border-neutral-300 bg-white py-2 text-[11px] font-semibold text-[#141414] transition-colors hover:border-[#141414]"
                     >
@@ -383,15 +393,16 @@ export function OutfitBuilder() {
                           Copy Share Link
                         </>
                       )}
-                    </button>
-                    <button
+                    </motion.button>
+                    <motion.button
                       type="button"
+                      whileTap={{ scale: 0.96 }}
                       onClick={handleSaveLook}
                       className="inline-flex items-center justify-center gap-1.5 bg-[#141414] py-2 text-[11px] font-semibold text-white transition-colors hover:bg-neutral-800"
                     >
                       <Bookmark className="h-3.5 w-3.5" />
                       Save Look
-                    </button>
+                    </motion.button>
                   </div>
                 </div>
               </div>
@@ -411,10 +422,16 @@ export function OutfitBuilder() {
               </div>
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* RIGHT SIDE: Quick Picker Shelf */}
-        <aside className="lg:col-span-5">
+        <motion.aside
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.55, delay: 0.1, ease: EDITORIAL_EASE }}
+          className="lg:col-span-5"
+        >
           <div className="border border-neutral-200/80 bg-white">
             {/* Slot Tabs with Sliding Underline */}
             <div className="flex border-b border-neutral-200/80 px-4">
@@ -465,17 +482,20 @@ export function OutfitBuilder() {
             {/* Picker Product Shelf */}
             <motion.div
               key={`${activeSlot}-${occasionFilter}`}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={FADE_TRANSITION}
               className="grid max-h-[540px] grid-cols-2 gap-3 overflow-y-auto p-4"
             >
               {pickerProducts.map((product) => {
                 const isSelected = outfit[activeSlot] === product.id;
                 return (
-                  <button
+                  <motion.button
                     key={product.id}
                     type="button"
+                    whileHover={{ y: -3 }}
+                    whileTap={{ scale: 0.96 }}
+                    transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
                     onClick={() => selectForOutfit(product)}
                     className={cn(
                       'group flex flex-col border text-left transition-colors',
@@ -488,7 +508,7 @@ export function OutfitBuilder() {
                       <ProductImage
                         src={product.image}
                         alt={product.name}
-                        className="transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                        className="transition-transform duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
                       />
                       {isSelected && (
                         <span className="absolute right-2 top-2 flex h-5 w-5 items-center justify-center rounded-full bg-[#141414] text-white">
@@ -505,12 +525,12 @@ export function OutfitBuilder() {
                         {formatINR(product.price)}
                       </p>
                     </div>
-                  </button>
+                  </motion.button>
                 );
               })}
             </motion.div>
           </div>
-        </aside>
+        </motion.aside>
       </div>
 
       {/* Saved Looks Archive */}
@@ -526,7 +546,7 @@ export function OutfitBuilder() {
         </div>
 
         <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {savedOutfits.map((saved) => {
+          {savedOutfits.map((saved, idx) => {
             const thumbs = [
               saved.topId ? PRODUCT_MAP[saved.topId] : null,
               saved.bottomId ? PRODUCT_MAP[saved.bottomId] : null,
@@ -534,9 +554,14 @@ export function OutfitBuilder() {
             ].filter((p): p is Product => Boolean(p));
 
             return (
-              <div
+              <motion.div
                 key={saved.id}
-                className="flex flex-col border border-neutral-200/80 bg-white"
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.5, delay: (idx % 4) * 0.07, ease: EDITORIAL_EASE }}
+                whileHover={{ y: -4 }}
+                className="flex flex-col border border-neutral-200/80 bg-white transition-shadow hover:shadow-[0_10px_24px_rgba(20,20,20,0.06)]"
               >
                 <div className="grid h-44 grid-cols-3 gap-px bg-neutral-200/80">
                   {thumbs.map((p) => (
@@ -584,13 +609,14 @@ export function OutfitBuilder() {
                   </div>
 
                   <div className="mt-auto flex items-center gap-1.5 pt-4">
-                    <button
+                    <motion.button
                       type="button"
+                      whileTap={{ scale: 0.96 }}
                       onClick={() => handleLoadSaved(saved)}
                       className="flex-1 bg-[#141414] py-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#E11D48]"
                     >
                       Load Look
-                    </button>
+                    </motion.button>
                     <button
                       type="button"
                       onClick={() =>
@@ -615,7 +641,7 @@ export function OutfitBuilder() {
                     </button>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>

@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Info, AlertCircle, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import { FADE_TRANSITION } from '../utils/motion';
+import { EDITORIAL_EASE } from '../utils/motion';
 
 export function Toast() {
   const { toast, dismissToast } = useStore();
@@ -13,10 +13,10 @@ export function Toast() {
           key={toast.id}
           role="status"
           aria-live="polite"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 6 }}
-          transition={FADE_TRANSITION}
+          initial={{ opacity: 0, y: 24, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 18, scale: 0.96 }}
+          transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
           className="fixed bottom-6 left-1/2 z-50 flex max-w-[92vw] -translate-x-1/2 items-center gap-2.5 bg-[#141414] px-4 py-2.5 text-xs font-medium tracking-[0.02em] text-[#FAF9F7] shadow-lg"
         >
           {toast.type === 'info' ? (

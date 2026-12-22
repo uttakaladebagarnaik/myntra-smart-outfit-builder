@@ -71,9 +71,9 @@ export function Navbar() {
                   )}
                   {isActive && (
                     <motion.span
-                      layoutId="activeNavUnderline"
-                      transition={{ duration: 0.24, ease: EDITORIAL_EASE }}
-                      className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#E11D48]"
+                      layoutId="nav-underline"
+                      transition={{ duration: 0.3, ease: EDITORIAL_EASE }}
+                      className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#E11D48]"
                     />
                   )}
                 </button>
@@ -92,15 +92,16 @@ export function Navbar() {
               <Search className="h-[17px] w-[17px] stroke-[1.6]" />
             </button>
 
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.96 }}
               onClick={openCartDrawer}
               aria-label={`Open bag (${cartCount} items)`}
               className="relative flex h-9 items-center gap-1.5 rounded-full border border-neutral-200/80 bg-white px-3 text-xs font-medium text-[#141414] transition-colors hover:border-[#141414]"
             >
               <ShoppingBag className="h-3.5 w-3.5 stroke-[1.6]" />
               <span className="tabular-nums">{cartCount}</span>
-            </button>
+            </motion.button>
 
             <button
               type="button"

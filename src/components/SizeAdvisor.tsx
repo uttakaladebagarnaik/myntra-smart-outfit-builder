@@ -7,7 +7,7 @@ import type { PreferredFit, Product } from '../types';
 import { cn, formatINR } from '../utils/format';
 import { calculateSizeRecommendation, SIZE_GUIDE_ROWS } from '../utils/sizeCalculator';
 import { ProductImage } from './ProductImage';
-import { DRAWER_TRANSITION, EDITORIAL_EASE, FADE_TRANSITION } from '../utils/motion';
+import { DRAWER_SPRING, EDITORIAL_EASE, FADE_TRANSITION } from '../utils/motion';
 
 interface SizeAdvisorContentProps {
   product?: Product | null;
@@ -240,9 +240,18 @@ function SizeAdvisorContent({ product, isModal = false, onClose }: SizeAdvisorCo
             <div className="mt-7 flex items-baseline justify-between gap-4">
               <div>
                 <p className="text-xs font-medium text-[#6B6B6B]">Recommended Size</p>
-                <p className="font-editorial mt-1 text-7xl leading-none text-[#141414] sm:text-8xl">
-                  {recommendation.size}
-                </p>
+                <AnimatePresence mode="wait">
+                  <motion.p
+                    key={`${recommendation.size}-${sizeProfile.preferredFit}`}
+                    initial={{ opacity: 0, scale: 0.82, y: 10 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.9, y: -6 }}
+                    transition={{ duration: 0.32, ease: EDITORIAL_EASE }}
+                    className="font-editorial mt-1 text-7xl leading-none text-[#141414] sm:text-8xl"
+                  >
+                    {recommendation.size}
+                  </motion.p>
+                </AnimatePresence>
               </div>
               <div className="text-right">
                 <span className="inline-block border border-neutral-200/80 bg-[#FAF9F7] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#141414]">
@@ -264,9 +273,10 @@ function SizeAdvisorContent({ product, isModal = false, onClose }: SizeAdvisorCo
               </div>
               <div className="h-1.5 w-full overflow-hidden bg-neutral-200/80">
                 <motion.div
-                  initial={false}
+                  key={`${recommendation.size}-${recommendation.confidence}`}
+                  initial={{ width: '0%' }}
                   animate={{ width: `${recommendation.confidence}%` }}
-                  transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
+                  transition={{ duration: 0.8, ease: EDITORIAL_EASE }}
                   className="h-full bg-[#0F766E]"
                 />
               </div>
@@ -279,21 +289,23 @@ function SizeAdvisorContent({ product, isModal = false, onClose }: SizeAdvisorCo
           </div>
 
           <div className="mt-8 space-y-2.5 border-t border-neutral-200/80 pt-6">
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.96 }}
               onClick={handleApplyAndAdd}
               className="w-full bg-[#E11D48] py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#BE123C]"
             >
               Add Size {recommendation.size} to Bag
-            </button>
-            <button
+            </motion.button>
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.96 }}
               onClick={handleSaveProfileOnly}
               className="inline-flex w-full items-center justify-center gap-1.5 border border-neutral-300 bg-white py-3 text-xs font-semibold text-[#141414] transition-colors hover:border-[#141414]"
             >
               <Check className="h-3.5 w-3.5 text-[#0F766E]" />
               Save as My Default Size
-            </button>
+            </motion.button>
           </div>
         </div>
       </div>
@@ -399,7 +411,7 @@ export function SizeAdvisorModal() {
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
-            transition={DRAWER_TRANSITION}
+            transition={DRAWER_SPRING}
             className="fixed bottom-0 right-0 top-0 z-50 flex w-full max-w-md flex-col bg-[#FAF9F7] shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-neutral-200/80 bg-white px-6 py-4">

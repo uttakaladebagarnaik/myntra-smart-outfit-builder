@@ -9,7 +9,7 @@ import { CartDrawer } from './components/CartDrawer';
 import { StoreInsights } from './components/StoreInsights';
 import { StylistChat } from './components/StylistChat';
 import { Toast } from './components/Toast';
-import { FADE_TRANSITION } from './utils/motion';
+import { EDITORIAL_EASE } from './utils/motion';
 
 function AppShell() {
   const { activeTab } = useStore();
@@ -22,10 +22,10 @@ function AppShell() {
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
-            initial={{ opacity: 0, y: 6 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={FADE_TRANSITION}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
           >
             {activeTab === 'catalog' && <Catalog />}
             {activeTab === 'builder' && <OutfitBuilder />}

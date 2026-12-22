@@ -4,7 +4,7 @@ import { PRODUCT_MAP } from '../data/products';
 import { useStore } from '../context/StoreContext';
 import { formatINR } from '../utils/format';
 import { ProductImage } from './ProductImage';
-import { DRAWER_TRANSITION, FADE_TRANSITION } from '../utils/motion';
+import { DRAWER_SPRING, FADE_TRANSITION } from '../utils/motion';
 
 export function CartDrawer() {
   const {
@@ -53,7 +53,7 @@ export function CartDrawer() {
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
-            transition={DRAWER_TRANSITION}
+            transition={DRAWER_SPRING}
             className="fixed bottom-0 right-0 top-0 z-50 flex w-full max-w-md flex-col bg-[#FAF9F7] shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-neutral-200/80 bg-white px-6 py-4">
@@ -191,13 +191,14 @@ export function CartDrawer() {
                   </div>
                 </div>
 
-                <button
+                <motion.button
                   type="button"
+                  whileTap={{ scale: 0.96 }}
                   onClick={goToCheckout}
                   className="mt-4 w-full bg-[#E11D48] py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#BE123C]"
                 >
                   Proceed to Checkout
-                </button>
+                </motion.button>
               </div>
             )}
           </motion.aside>

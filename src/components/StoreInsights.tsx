@@ -1,10 +1,12 @@
 import { useMemo } from 'react';
+import { motion } from 'framer-motion';
 import { Heart } from 'lucide-react';
 import { PRODUCT_MAP } from '../data/products';
 import { useStore } from '../context/StoreContext';
 import type { FeedbackReason, Occasion, Product } from '../types';
 import { formatINR, formatShortDate } from '../utils/format';
 import { ProductImage } from './ProductImage';
+import { EDITORIAL_EASE } from '../utils/motion';
 
 const REASON_BAR_COLOR: Record<FeedbackReason, string> = {
   'Perfect Fit': 'bg-[#0F766E]',
@@ -107,7 +109,13 @@ export function StoreInsights() {
       {/* Executive Bento Grid */}
       <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-12">
         {/* KPI 1 */}
-        <div className="border border-neutral-200/80 bg-white p-6 lg:col-span-3">
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, delay: 0, ease: EDITORIAL_EASE }}
+          className="border border-neutral-200/80 bg-white p-6 lg:col-span-3"
+        >
           <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6B6B6B]">
             Total Orders
           </p>
@@ -117,10 +125,16 @@ export function StoreInsights() {
           <p className="mt-2 text-xs text-[#6B6B6B]">
             {formatINR(metrics.totalRevenue)} order value
           </p>
-        </div>
+        </motion.div>
 
         {/* KPI 2 */}
-        <div className="border border-neutral-200/80 bg-white p-6 lg:col-span-3">
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, delay: 0.08, ease: EDITORIAL_EASE }}
+          className="border border-neutral-200/80 bg-white p-6 lg:col-span-3"
+        >
           <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6B6B6B]">
             Avg Fit Confidence
           </p>
@@ -128,10 +142,16 @@ export function StoreInsights() {
             {metrics.avgConfidence}%
           </p>
           <p className="mt-2 text-xs text-[#6B6B6B]">Across placed orders</p>
-        </div>
+        </motion.div>
 
         {/* KPI 3 */}
-        <div className="border border-neutral-200/80 bg-white p-6 lg:col-span-3">
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, delay: 0.16, ease: EDITORIAL_EASE }}
+          className="border border-neutral-200/80 bg-white p-6 lg:col-span-3"
+        >
           <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6B6B6B]">
             Saved Looks
           </p>
@@ -141,10 +161,16 @@ export function StoreInsights() {
           <p className="mt-2 text-xs text-[#6B6B6B]">
             {savedOutfits.reduce((s, o) => s + o.saves, 0)} saves total
           </p>
-        </div>
+        </motion.div>
 
         {/* KPI 4 */}
-        <div className="border border-neutral-200/80 bg-white p-6 lg:col-span-3">
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, delay: 0.24, ease: EDITORIAL_EASE }}
+          className="border border-neutral-200/80 bg-white p-6 lg:col-span-3"
+        >
           <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6B6B6B]">
             Perfect Fit Rate
           </p>
@@ -152,7 +178,7 @@ export function StoreInsights() {
             {metrics.perfectFitRate}%
           </p>
           <p className="mt-2 text-xs text-[#6B6B6B]">From post-order surveys</p>
-        </div>
+        </motion.div>
 
         {/* Bento: Top Sizing Issues Horizontal Bars */}
         <section className="border border-neutral-200/80 bg-white p-6 sm:p-7 lg:col-span-7">
@@ -169,7 +195,7 @@ export function StoreInsights() {
           </div>
 
           <div className="mt-6 space-y-5">
-            {reasonCounts.map((item) => (
+            {reasonCounts.map((item, idx) => (
               <div key={item.reason}>
                 <div className="mb-1.5 flex items-baseline justify-between text-xs">
                   <span className="font-medium text-[#141414]">{item.reason}</span>
@@ -179,9 +205,12 @@ export function StoreInsights() {
                   </span>
                 </div>
                 <div className="h-2 w-full overflow-hidden bg-[#F3F1ED]">
-                  <div
-                    className={`h-full transition-all duration-300 ${REASON_BAR_COLOR[item.reason]}`}
-                    style={{ width: `${Math.max(item.percent, item.count > 0 ? 3 : 0)}%` }}
+                  <motion.div
+                    initial={{ width: '0%' }}
+                    whileInView={{ width: `${Math.max(item.percent, item.count > 0 ? 3 : 0)}%` }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.75, delay: idx * 0.09, ease: EDITORIAL_EASE }}
+                    className={`h-full ${REASON_BAR_COLOR[item.reason]}`}
                   />
                 </div>
               </div>
@@ -208,11 +237,12 @@ export function StoreInsights() {
                   {stat.score}
                 </span>
                 <div className="flex h-32 w-full max-w-12 items-end bg-[#F3F1ED]">
-                  <div
-                    className={`w-full transition-all duration-300 ${
-                      idx === 0 ? 'bg-[#E11D48]' : 'bg-[#141414]'
-                    }`}
-                    style={{ height: `${Math.max(stat.percent, 10)}%` }}
+                  <motion.div
+                    initial={{ height: '0%' }}
+                    whileInView={{ height: `${Math.max(stat.percent, 10)}%` }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.75, delay: idx * 0.1, ease: EDITORIAL_EASE }}
+                    className={`w-full ${idx === 0 ? 'bg-[#E11D48]' : 'bg-[#141414]'}`}
                   />
                 </div>
                 <span className="text-[11px] font-medium text-[#6B6B6B]">{stat.occasion}</span>

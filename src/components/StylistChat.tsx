@@ -7,7 +7,7 @@ import type { Product, StylistMessage } from '../types';
 import { formatINR } from '../utils/format';
 import { generateStylistReply } from '../utils/stylistEngine';
 import { ProductImage } from './ProductImage';
-import { DRAWER_TRANSITION, FADE_TRANSITION } from '../utils/motion';
+import { DRAWER_SPRING, FADE_TRANSITION } from '../utils/motion';
 
 const QUICK_PROMPTS = [
   'Office look under ₹3,000',
@@ -74,15 +74,17 @@ export function StylistChat() {
   return (
     <>
       {/* Minimal Monochrome Floating Pill */}
-      <button
+      <motion.button
         type="button"
+        whileHover={{ y: -2 }}
+        whileTap={{ scale: 0.96 }}
         onClick={() => setOpen(true)}
         aria-label="Open Style Help"
         className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full border border-[#141414] bg-[#141414] px-4 py-2.5 text-xs font-medium tracking-[0.04em] text-[#FAF9F7] shadow-sm transition-colors hover:border-[#E11D48] hover:bg-[#E11D48]"
       >
         <MessageSquare className="h-3.5 w-3.5" />
         <span>Style Help</span>
-      </button>
+      </motion.button>
 
       {/* Crisp Side Drawer */}
       <AnimatePresence>
@@ -107,7 +109,7 @@ export function StylistChat() {
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
-              transition={DRAWER_TRANSITION}
+              transition={DRAWER_SPRING}
               className="fixed bottom-0 right-0 top-0 z-50 flex w-full max-w-sm flex-col bg-[#FAF9F7] shadow-2xl"
             >
               <div className="flex items-center justify-between border-b border-neutral-200/80 bg-white px-6 py-4">
