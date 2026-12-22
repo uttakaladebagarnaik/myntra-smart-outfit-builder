@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { MessageSquare, Send, Sparkles, X } from 'lucide-react';
+import { Send, X } from 'lucide-react';
 import { PRODUCT_MAP } from '../data/products';
 import { useStore } from '../context/StoreContext';
 import type { Product, StylistMessage } from '../types';
@@ -22,6 +22,77 @@ const INITIAL_MESSAGE: StylistMessage = {
   text: 'Welcome to Style Help. Tell me an occasion and budget — like "Office look under ₹3,000" or "Party outfit" — and I will build a 3-piece pairing.',
   timestamp: 'Now',
 };
+
+function StylistAvatar({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      {/* Warm ivory studio backdrop */}
+      <circle cx="32" cy="32" r="32" fill="#F7F5F2" />
+
+      {/* Tailored obsidian blazer shoulders */}
+      <path
+        d="M11 64C12.8 50.6 20.6 44.5 32 44.5C43.4 44.5 51.2 50.6 53 64H11Z"
+        fill="#0B0B0D"
+      />
+      {/* Crisp ivory blouse V-neck */}
+      <path d="M25.5 45.2L32 56.5L38.5 45.2H25.5Z" fill="#FAF9F7" />
+      {/* Subtle crimson editorial scarf / lapel accent */}
+      <path d="M29.2 46.8L32 51.2L34.8 46.8L32 48.2L29.2 46.8Z" fill="#FF3F6C" />
+      {/* Refined blazer lapels */}
+      <path d="M24 45.5L32 58L27.5 44.8L24 45.5Z" fill="#1E1E22" />
+      <path d="M40 45.5L32 58L36.5 44.8L40 45.5Z" fill="#1E1E22" />
+
+      {/* Neck */}
+      <path d="M28.2 38.5H35.8V46.2C34.6 47.4 29.4 47.4 28.2 46.2V38.5Z" fill="#DFB8A0" />
+      {/* Neck shadow */}
+      <path d="M28.2 38.5H35.8V41.5C33.4 42.6 30.6 42.6 28.2 41.5V38.5Z" fill="#CFA389" />
+
+      {/* Editorial dark sculpted hair back */}
+      <path
+        d="M18.5 30C18.5 18.8 24.4 12.2 32 12.2C39.6 12.2 45.5 18.8 45.5 30C45.5 37.2 43.2 41.8 40.5 43.5H23.5C20.8 41.8 18.5 37.2 18.5 30Z"
+        fill="#0B0B0D"
+      />
+
+      {/* Minimalist face contour */}
+      <path
+        d="M22.5 27.5C22.5 20.8 26.6 17.5 32 17.5C37.4 17.5 41.5 20.8 41.5 27.5C41.5 34.4 37.2 40.2 32 40.2C26.8 40.2 22.5 34.4 22.5 27.5Z"
+        fill="#E8C6B0"
+      />
+
+      {/* Sleek swept side bangs */}
+      <path
+        d="M21.8 25.5C22.6 17.6 27.2 14 33.4 14.5C37.5 14.8 40.8 17.6 41.8 22.5C38.6 19.6 34.2 18.8 29.5 20.8C26.1 22.2 23.6 24.1 21.8 25.5Z"
+        fill="#0B0B0D"
+      />
+
+      {/* Tiny crimson drop earrings */}
+      <circle cx="21.9" cy="31.5" r="1.4" fill="#FF3F6C" />
+      <circle cx="42.1" cy="31.5" r="1.4" fill="#FF3F6C" />
+
+      {/* Minimal chic editorial sunglasses / brow line */}
+      <rect x="24.4" y="25.8" width="6.4" height="4.2" rx="1.6" fill="#0B0B0D" />
+      <rect x="33.2" y="25.8" width="6.4" height="4.2" rx="1.6" fill="#0B0B0D" />
+      <path d="M30.8 27.4H33.2" stroke="#0B0B0D" strokeWidth="1.4" strokeLinecap="round" />
+      {/* Subtle lens sheen */}
+      <path d="M25.8 26.9L27.2 29" stroke="#FFFFFF" strokeOpacity="0.4" strokeWidth="0.9" strokeLinecap="round" />
+      <path d="M34.6 26.9L36 29" stroke="#FFFFFF" strokeOpacity="0.4" strokeWidth="0.9" strokeLinecap="round" />
+
+      {/* Understated crimson lip */}
+      <path
+        d="M29.4 34.6C30.4 35.4 33.6 35.4 34.6 34.6"
+        stroke="#FF3F6C"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
 
 export function StylistChat() {
   const { loadOutfitIds } = useStore();
@@ -73,22 +144,34 @@ export function StylistChat() {
 
   return (
     <>
-      {/* Sleek Floating Pill Trigger */}
-      <motion.button
-        type="button"
-        whileHover={{ y: -3 }}
-        whileTap={{ scale: 0.96 }}
-        transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
-        onClick={() => setOpen(true)}
-        aria-label="Open Style Help"
-        className="fixed bottom-6 right-6 z-50 inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full border border-white/20 bg-[#0B0B0D] px-5 py-3 text-xs font-bold tracking-[0.04em] text-white shadow-[0_12px_28px_rgba(11,11,13,0.28)] transition-colors hover:border-[#FF3F6C]/60"
+      {/* Minimal Fashion-Editorial Stylist Avatar Button + Hover Tooltip */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
+        className="group fixed bottom-6 right-6 z-50 flex items-center gap-3"
       >
-        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#FF3F6C]/15 text-[#FF3F6C]">
-          <Sparkles className="h-3 w-3" />
+        {/* Slide-out "Ask Stylist" Pill Tooltip on Hover */}
+        <span className="pointer-events-none hidden translate-x-2 whitespace-nowrap rounded-full border border-white/15 bg-[#0B0B0D] px-3.5 py-2 text-xs font-semibold tracking-[0.04em] text-white opacity-0 shadow-lg transition-all duration-200 ease-out group-hover:translate-x-0 group-hover:opacity-100 sm:inline-flex">
+          Ask Stylist
         </span>
-        <span>Style Help</span>
-        <MessageSquare className="h-3.5 w-3.5 text-neutral-400" />
-      </motion.button>
+
+        {/* Gentle Idle Breathing/Float Circular Badge */}
+        <motion.button
+          type="button"
+          animate={{ y: [0, -4, 0] }}
+          transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
+          whileHover={{ y: -6, scale: 1.05, transition: { duration: 0.22, ease: EDITORIAL_EASE } }}
+          whileTap={{ scale: 0.95 }}
+          onClick={() => setOpen(true)}
+          aria-label="Ask Stylist"
+          className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-[#0B0B0D] bg-[#F7F5F2] p-0.5 shadow-[0_12px_28px_rgba(11,11,13,0.28)] transition-colors hover:border-[#FF3F6C] will-change-transform"
+        >
+          <StylistAvatar className="h-full w-full rounded-full" />
+          {/* Crisp online status dot */}
+          <span className="absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full bg-[#059669] ring-2 ring-[#F7F5F2]" />
+        </motion.button>
+      </motion.div>
 
       {/* Upgraded Style Help Side Drawer */}
       <AnimatePresence>
@@ -119,8 +202,8 @@ export function StylistChat() {
               {/* Crisp Dark Header Bar with Avatar Badge & Online Status Dot */}
               <div className="flex items-center justify-between border-b border-white/10 bg-[#0B0B0D] px-5 py-4 text-white">
                 <div className="flex items-center gap-3">
-                  <div className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/10 text-[#FF3F6C]">
-                    <Sparkles className="h-4.5 w-4.5" />
+                  <div className="relative h-10 w-10 shrink-0 rounded-full border border-white/25 bg-[#F7F5F2] p-[1px]">
+                    <StylistAvatar className="h-full w-full rounded-full" />
                     <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-[#059669] ring-2 ring-[#0B0B0D]" />
                   </div>
                   <div className="leading-tight">
