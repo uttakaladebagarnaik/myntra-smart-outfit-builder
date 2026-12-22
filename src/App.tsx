@@ -1,6 +1,7 @@
 import { StoreProvider, useStore } from './context/StoreContext';
 import { Navbar } from './components/Navbar';
 import { Catalog } from './components/Catalog';
+import { OutfitBuilder } from './components/OutfitBuilder';
 import { Toast } from './components/Toast';
 
 function AppShell() {
@@ -13,6 +14,8 @@ function AppShell() {
       <main className="flex-1">
         {activeTab === 'catalog' ? (
           <Catalog />
+        ) : activeTab === 'builder' ? (
+          <OutfitBuilder />
         ) : (
           <div className="mx-auto max-w-4xl px-4 py-16 text-center">
             <h2 className="text-2xl font-extrabold text-[#282C3F] capitalize">
