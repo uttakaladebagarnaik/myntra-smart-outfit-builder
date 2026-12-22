@@ -46,6 +46,9 @@ interface StoreContextValue {
   // Cart & Checkout
   cart: CartItem[];
   cartCount: number;
+  isCartDrawerOpen: boolean;
+  openCartDrawer: () => void;
+  closeCartDrawer: () => void;
   addToCart: (product: Product, size?: Size, fitConfidence?: number) => void;
   addBundleToCart: (products: Product[], size?: Size) => void;
   updateCartQuantity: (productId: string, size: Size, delta: number) => void;
@@ -152,6 +155,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     readStorage<number | null>('last_confidence', null)
   );
   const [fitModalProduct, setFitModalProduct] = useState<Product | null>(null);
+  const [isCartDrawerOpen, setIsCartDrawerOpen] = useState(false);
   const [toast, setToast] = useState<ToastMessage | null>(null);
 
   const showToast = useCallback((text: string, type: ToastMessage['type'] = 'success') => {
@@ -285,6 +289,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const closeFitModal = useCallback(() => {
     setFitModalProduct(null);
   }, []);
+
+  const openCartDrawer = useCallback(() => setIsCartDrawerOpen(true), []);
+  const closeCartDrawer = useCallback(() => setIsCartDrawerOpen(false), []);
 
   const addToCart = useCallback(
     (product: Product, size?: Size, fitConfidence?: number) => {
@@ -485,6 +492,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       closeFitModal,
       cart,
       cartCount,
+      isCartDrawerOpen,
+      openCartDrawer,
+      closeCartDrawer,
       addToCart,
       addBundleToCart,
       updateCartQuantity,
@@ -517,6 +527,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       closeFitModal,
       cart,
       cartCount,
+      isCartDrawerOpen,
+      openCartDrawer,
+      closeCartDrawer,
       addToCart,
       addBundleToCart,
       updateCartQuantity,
