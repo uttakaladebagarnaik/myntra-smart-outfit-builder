@@ -137,7 +137,7 @@ export function StylistChat() {
             exit={{ opacity: 0, y: 20, scale: 0.94 }}
             transition={LUXE_SPRING}
             style={{ transformOrigin: 'bottom right' }}
-            className="mb-3 flex h-[520px] max-h-[75vh] w-[355px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-3xl border border-[#FFD1DC] bg-white shadow-[0_24px_60px_rgba(40,44,63,0.2)]"
+            className="mb-3 flex h-[520px] max-h-[75vh] w-[355px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-3xl border border-white/70 bg-white/85 shadow-[0_28px_70px_rgba(40,44,63,0.22)] backdrop-blur-2xl"
           >
             {/* Header */}
             <div className="flex items-center justify-between bg-gradient-to-r from-[#FF3F6C] via-[#FF547C] to-[#FF7B6B] px-4 py-3.5 text-white">
@@ -166,7 +166,7 @@ export function StylistChat() {
             </div>
 
             {/* Messages */}
-            <div className="flex-1 space-y-3 overflow-y-auto bg-[#FAFAFB] p-3.5">
+            <div className="flex-1 space-y-3 overflow-y-auto bg-gradient-to-b from-[#FAFAFB]/80 to-[#FFF4F6]/40 p-3.5">
               {messages.map((msg) => {
                 const isUser = msg.sender === 'user';
                 const rec = msg.recommendation;
@@ -305,50 +305,62 @@ export function StylistChat() {
         )}
       </AnimatePresence>
 
-      {/* Floating Toggle Button with Breathing Glow Pulse */}
-      <motion.button
-        type="button"
-        whileHover={{ scale: 1.07 }}
-        whileTap={{ scale: 0.93 }}
-        onClick={() => setOpen((prev) => !prev)}
-        aria-label={open ? 'Close AI Stylist' : 'Open AI Stylist'}
-        className="animate-breathe-glow relative flex h-14 items-center gap-2 rounded-full bg-gradient-to-r from-[#FF3F6C] via-[#FF547C] to-[#FF7B6B] px-4 text-sm font-extrabold text-white transition"
-      >
-        <AnimatePresence mode="wait">
-          {open ? (
+      {/* Floating Glowing AI Orb with Animated Rotating Conic Border Ring */}
+      <div className="relative flex items-center justify-center p-[3px]">
+        {/* Animated rotating conic-gradient halo ring */}
+        <div
+          aria-hidden="true"
+          className="animate-orb-ring pointer-events-none absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,#FF3F6C,#FBBF24,#FFFFFF,#FF6B8B,#818CF8,#FF3F6C)] opacity-95"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-1.5 rounded-full bg-[#FF3F6C]/25 blur-xl"
+        />
+        <motion.button
+          type="button"
+          data-cursor="AI"
+          whileHover={{ scale: 1.07 }}
+          whileTap={{ scale: 0.93 }}
+          onClick={() => setOpen((prev) => !prev)}
+          aria-label={open ? 'Close AI Stylist' : 'Open AI Stylist'}
+          className="animate-breathe-glow relative flex h-14 items-center gap-2 rounded-full bg-gradient-to-r from-[#FF3F6C] via-[#FF547C] to-[#FF7B6B] px-5 text-sm font-extrabold text-white transition"
+        >
+          <AnimatePresence mode="wait">
+            {open ? (
+              <motion.span
+                key="close-icon"
+                initial={{ rotate: -90, opacity: 0 }}
+                animate={{ rotate: 0, opacity: 1 }}
+                exit={{ rotate: 90, opacity: 0 }}
+                transition={{ duration: 0.18 }}
+              >
+                <X className="h-5 w-5" />
+              </motion.span>
+            ) : (
+              <motion.span
+                key="open-icon"
+                initial={{ scale: 0.7, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.7, opacity: 0 }}
+                transition={{ duration: 0.18 }}
+                className="flex items-center gap-2"
+              >
+                <MessageCircle className="h-5 w-5" />
+                <span className="hidden sm:inline">AI Stylist</span>
+              </motion.span>
+            )}
+          </AnimatePresence>
+          {!open && (
             <motion.span
-              key="close-icon"
-              initial={{ rotate: -90, opacity: 0 }}
-              animate={{ rotate: 0, opacity: 1 }}
-              exit={{ rotate: 90, opacity: 0 }}
-              transition={{ duration: 0.18 }}
+              animate={{ rotate: [0, 18, -12, 0], scale: [1, 1.2, 1] }}
+              transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-amber-300 text-[#282C3F] shadow-md"
             >
-              <X className="h-5 w-5" />
-            </motion.span>
-          ) : (
-            <motion.span
-              key="open-icon"
-              initial={{ scale: 0.7, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.7, opacity: 0 }}
-              transition={{ duration: 0.18 }}
-              className="flex items-center gap-2"
-            >
-              <MessageCircle className="h-5 w-5" />
-              <span className="hidden sm:inline">AI Stylist</span>
+              <Sparkles className="h-2.5 w-2.5" />
             </motion.span>
           )}
-        </AnimatePresence>
-        {!open && (
-          <motion.span
-            animate={{ rotate: [0, 18, -12, 0], scale: [1, 1.18, 1] }}
-            transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-amber-300 text-[#282C3F] shadow-md"
-          >
-            <Sparkles className="h-2.5 w-2.5" />
-          </motion.span>
-        )}
-      </motion.button>
+        </motion.button>
+      </div>
     </div>
   );
 }

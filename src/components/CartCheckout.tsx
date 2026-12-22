@@ -17,7 +17,9 @@ import { PRODUCT_MAP } from '../data/products';
 import { useStore } from '../context/StoreContext';
 import type { FeedbackReason, Order, Size } from '../types';
 import { cn, formatINR, formatShortDate } from '../utils/format';
+import { fireLuxeConfetti } from '../utils/confetti';
 import { ProductImage } from './ProductImage';
+import { OdometerPrice } from './motion/MotionPrimitives';
 
 const FEEDBACK_REASONS: FeedbackReason[] = [
   'Perfect Fit',
@@ -92,6 +94,7 @@ export function CartCheckout() {
     setFeedbackReason('Perfect Fit');
     setFeedbackComment('');
     setStep('confirmation');
+    fireLuxeConfetti('order');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -560,9 +563,10 @@ export function CartCheckout() {
                 </div>
                 <div className="flex items-baseline justify-between border-t border-[#EAEAEC] pt-3">
                   <span className="text-base font-extrabold text-[#282C3F]">Total Amount</span>
-                  <span className="text-xl font-extrabold text-[#FF3F6C]">
-                    {formatINR(finalTotal)}
-                  </span>
+                  <OdometerPrice
+                    value={finalTotal}
+                    className="text-xl font-extrabold text-[#FF3F6C]"
+                  />
                 </div>
               </div>
 

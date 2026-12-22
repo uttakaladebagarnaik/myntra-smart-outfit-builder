@@ -13,10 +13,18 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     font-family: var(--font-sans);
     color: #282c3f;
     background-color: #ffffff;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
   }
 
   body {
@@ -69,10 +77,19 @@
 
 @keyframes breatheGlow {
   0%, 100% {
-    box-shadow: 0 10px 28px rgba(255, 63, 108, 0.35), 0 0 0 0 rgba(255, 63, 108, 0.32);
+    box-shadow: 0 12px 30px rgba(255, 63, 108, 0.36), 0 0 0 0 rgba(255, 63, 108, 0.32);
   }
   50% {
-    box-shadow: 0 14px 36px rgba(255, 63, 108, 0.52), 0 0 0 10px rgba(255, 63, 108, 0);
+    box-shadow: 0 16px 40px rgba(255, 63, 108, 0.56), 0 0 0 12px rgba(255, 63, 108, 0);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
   }
 }
 
@@ -86,11 +103,15 @@
 
 .animate-luxe-gradient {
   background-size: 220% 220%;
-  animation: gradientShift 12s ease-in-out infinite;
+  animation: gradientShift 14s ease-in-out infinite;
 }
 
 .animate-breathe-glow {
-  animation: breatheGlow 2.8s ease-in-out infinite;
+  animation: breatheGlow 2.6s ease-in-out infinite;
+}
+
+.animate-orb-ring {
+  animation: spinSlow 4.5s linear infinite;
 }
 
 .btn-shimmer {
@@ -106,7 +127,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 255, 255, 0.36),
+    rgba(255, 255, 255, 0.38),
     transparent
   );
   transform: translateX(-120%) skewX(-18deg);
@@ -123,4 +144,12 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-luxe-gradient,
+  .animate-breathe-glow,
+  .animate-orb-ring {
+    animation: none !important;
+  }
 }

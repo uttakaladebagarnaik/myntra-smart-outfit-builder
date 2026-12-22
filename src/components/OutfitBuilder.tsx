@@ -22,9 +22,12 @@ import { ProductImage } from './ProductImage';
 import {
   AnimatedCounter,
   ConfettiBurst,
+  ELASTIC_SPRING,
   LUXE_EASE,
   LUXE_SPRING,
+  OdometerPrice,
 } from './motion/MotionPrimitives';
+import { fireLuxeConfetti } from '../utils/confetti';
 
 type ActivePickerSlot = 'top' | 'bottom' | 'footwearOrAccessory';
 
@@ -160,6 +163,7 @@ export function OutfitBuilder() {
       setShareBurstKey((k) => k + 1);
       window.setTimeout(() => setCopiedLink(false), 2200);
     }
+    fireLuxeConfetti('subtle');
     showToast('Shareable outfit link copied to clipboard!');
   };
 
@@ -171,6 +175,7 @@ export function OutfitBuilder() {
     saveCurrentOutfit(outfitName);
     setOutfitName('');
     setSaveBurstKey((k) => k + 1);
+    fireLuxeConfetti('celebrate');
   };
 
   const handleShuffle = () => {
@@ -316,70 +321,73 @@ export function OutfitBuilder() {
                     )}
                   </div>
 
-                  <AnimatePresence mode="wait">
-                    {product ? (
-                      <motion.div
-                        key={product.id}
-                        initial={{ opacity: 0, scale: 0.86, y: 18 }}
-                        animate={{ opacity: 1, scale: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.9, y: -12 }}
-                        transition={LUXE_SPRING}
-                        className="flex flex-1 flex-col"
-                      >
-                        <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#F5F5F6]">
-                          <ProductImage
-                            src={product.image}
-                            alt={product.name}
-                            className="transition-transform duration-500 group-hover:scale-105"
-                          />
-                          <span className="absolute left-2.5 top-2.5 rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-bold text-[#282C3F] shadow-sm backdrop-blur">
-                            {product.occasion}
-                          </span>
-                        </div>
-                        <div className="p-3">
-                          <p className="text-[11px] font-extrabold uppercase tracking-wide text-[#7E818C]">
-                            {product.brand}
-                          </p>
-                          <p className="truncate text-xs font-semibold text-[#282C3F]">
-                            {product.name}
-                          </p>
-                          <div className="mt-1 flex items-baseline gap-1.5">
-                            <span className="text-sm font-extrabold text-[#282C3F]">
-                              {formatINR(product.price)}
-                            </span>
-                            <span className="text-[11px] text-[#94969F] line-through">
-                              {formatINR(product.mrp)}
+                  <div style={{ perspective: 950 }} className="flex flex-1 flex-col">
+                    <AnimatePresence mode="wait">
+                      {product ? (
+                        <motion.div
+                          key={product.id}
+                          initial={{ opacity: 0, rotateY: 82, scale: 0.9 }}
+                          animate={{ opacity: 1, rotateY: 0, scale: 1 }}
+                          exit={{ opacity: 0, rotateY: -78, scale: 0.9 }}
+                          transition={ELASTIC_SPRING}
+                          style={{ transformStyle: 'preserve-3d' }}
+                          className="flex flex-1 flex-col will-change-transform"
+                        >
+                          <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#F5F5F6]">
+                            <ProductImage
+                              src={product.image}
+                              alt={product.name}
+                              className="transition-transform duration-500 group-hover:scale-105"
+                            />
+                            <span className="absolute left-2.5 top-2.5 rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-bold text-[#282C3F] shadow-sm backdrop-blur">
+                              {product.occasion}
                             </span>
                           </div>
-                        </div>
-                      </motion.div>
-                    ) : (
-                      <motion.div
-                        key={`empty-${key}`}
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.95 }}
-                        transition={{ duration: 0.2 }}
-                        className="flex aspect-[4/5] flex-col items-center justify-center bg-[#F5F5F6]/60 p-6 text-center"
-                      >
-                        <motion.div
-                          animate={{ y: [0, -4, 0] }}
-                          transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                          className="flex h-12 w-12 items-center justify-center rounded-2xl border border-dashed border-[#D4D5D9] bg-white text-[#94969F] transition group-hover:border-[#FF3F6C] group-hover:text-[#FF3F6C]"
-                        >
-                          <Layers className="h-5 w-5" />
+                          <div className="p-3">
+                            <p className="text-[11px] font-extrabold uppercase tracking-wide text-[#7E818C]">
+                              {product.brand}
+                            </p>
+                            <p className="truncate text-xs font-semibold text-[#282C3F]">
+                              {product.name}
+                            </p>
+                            <div className="mt-1 flex items-baseline gap-1.5">
+                              <span className="text-sm font-extrabold text-[#282C3F]">
+                                {formatINR(product.price)}
+                              </span>
+                              <span className="text-[11px] text-[#94969F] line-through">
+                                {formatINR(product.mrp)}
+                              </span>
+                            </div>
+                          </div>
                         </motion.div>
-                        <p className="mt-3 text-xs font-bold text-[#535766]">
-                          Click to pick{' '}
-                          {key === 'top'
-                            ? 'a Top'
-                            : key === 'bottom'
-                              ? 'Bottoms'
-                              : 'Footwear / Accessory'}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                      ) : (
+                        <motion.div
+                          key={`empty-${key}`}
+                          initial={{ opacity: 0, scale: 0.95 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.95 }}
+                          transition={{ duration: 0.2 }}
+                          className="flex aspect-[4/5] flex-col items-center justify-center bg-[#F5F5F6]/60 p-6 text-center"
+                        >
+                          <motion.div
+                            animate={{ y: [0, -4, 0] }}
+                            transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+                            className="flex h-12 w-12 items-center justify-center rounded-2xl border border-dashed border-[#D4D5D9] bg-white text-[#94969F] transition group-hover:border-[#FF3F6C] group-hover:text-[#FF3F6C]"
+                          >
+                            <Layers className="h-5 w-5" />
+                          </motion.div>
+                          <p className="mt-3 text-xs font-bold text-[#535766]">
+                            Click to pick{' '}
+                            {key === 'top'
+                              ? 'a Top'
+                              : key === 'bottom'
+                                ? 'Bottoms'
+                                : 'Footwear / Accessory'}
+                          </p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
 
                   {isFocused && (
                     <motion.div
@@ -580,15 +588,14 @@ export function OutfitBuilder() {
                   <span className="font-semibold">
                     Bundle Discount (10%){!bundleEligible && ' — pick 2+ items'}
                   </span>
-                  <span className="font-bold">
-                    −<AnimatedCounter value={bundleDiscount} currency />
+                  <span className="inline-flex items-baseline font-bold">
+                    <OdometerPrice value={bundleDiscount} prefix="−" />
                   </span>
                 </div>
                 <div className="flex items-baseline justify-between border-t border-[#EAEAEC] pt-3">
                   <span className="text-base font-extrabold text-[#282C3F]">Final Look Price</span>
-                  <AnimatedCounter
+                  <OdometerPrice
                     value={finalPrice}
-                    currency
                     className="text-2xl font-extrabold text-[#FF3F6C]"
                   />
                 </div>

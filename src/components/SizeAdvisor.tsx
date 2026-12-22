@@ -274,14 +274,14 @@ function SizeAdvisorContent({ product, isModal = false, onClose }: SizeAdvisorCo
                   isBestMatch ? { duration: 2, repeat: Infinity, ease: 'easeInOut' } : undefined
                 }
                 className={cn(
-                  'inline-flex items-center gap-1 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider shadow-sm',
+                  'inline-flex items-center gap-1 rounded-full px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] shadow-sm',
                   isBestMatch
-                    ? 'bg-emerald-600 text-white ring-4 ring-emerald-500/15'
+                    ? 'bg-emerald-600 text-white shadow-[0_0_20px_rgba(16,185,129,0.55)] ring-4 ring-emerald-500/20'
                     : 'bg-white text-[#FF3F6C] ring-1 ring-[#FFD1DC]'
                 )}
               >
                 <Sparkles className="h-3 w-3" />
-                {isBestMatch ? 'Best Match' : 'AI Fit Prediction'}
+                {isBestMatch ? 'Best Fit Match' : 'AI Fit Prediction'}
               </motion.span>
 
               <p className="mt-3 text-xs font-semibold text-[#535766]">Recommended Size</p>
